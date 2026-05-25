@@ -1,0 +1,10 @@
+{
+  "name": "pikpak-design",
+  "private": true,
+  "scripts": {
+    "design:lint": "designmd lint DESIGN.md"
+  },
+  "devDependencies": {
+    "@google/design.md": "^0.1.0"
+  }
+}
