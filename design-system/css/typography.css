@@ -1,0 +1,82 @@
+/* PicPak type styles — pair with tokens.css */
+
+.picpak-text-display {
+  font-family: var(--picpak-font-display);
+  font-size: var(--picpak-text-display-size);
+  font-weight: var(--picpak-text-display-weight);
+  line-height: var(--picpak-text-display-line);
+  letter-spacing: var(--picpak-text-display-tracking);
+  color: var(--picpak-ink);
+}
+
+.picpak-text-headline-lg {
+  font-family: var(--picpak-font-display);
+  font-size: var(--picpak-text-headline-lg-size);
+  font-weight: var(--picpak-text-headline-lg-weight);
+  line-height: var(--picpak-text-headline-lg-line);
+  letter-spacing: var(--picpak-text-headline-lg-tracking);
+  color: var(--picpak-ink);
+}
+
+.picpak-text-headline-md {
+  font-family: var(--picpak-font-display);
+  font-size: var(--picpak-text-headline-md-size);
+  font-weight: var(--picpak-text-headline-md-weight);
+  line-height: var(--picpak-text-headline-md-line);
+  color: var(--picpak-ink);
+}
+
+.picpak-text-body-md {
+  font-family: var(--picpak-font-body);
+  font-size: var(--picpak-text-body-md-size);
+  font-weight: var(--picpak-text-body-md-weight);
+  line-height: var(--picpak-text-body-md-line);
+  color: var(--picpak-ink);
+}
+
+.picpak-text-body-sm {
+  font-family: var(--picpak-font-body);
+  font-size: var(--picpak-text-body-sm-size);
+  font-weight: var(--picpak-text-body-sm-weight);
+  line-height: var(--picpak-text-body-sm-line);
+  color: var(--picpak-ink);
+}
+
+.picpak-text-label-caps {
+  font-family: var(--picpak-font-body);
+  font-size: var(--picpak-text-label-caps-size);
+  font-weight: var(--picpak-text-label-caps-weight);
+  line-height: var(--picpak-text-label-caps-line);
+  letter-spacing: var(--picpak-text-label-caps-tracking);
+  text-transform: uppercase;
+  color: var(--picpak-ink);
+}
+
+.picpak-text-accent {
+  font-family: var(--picpak-font-display);
+  font-size: var(--picpak-text-accent-size);
+  font-weight: var(--picpak-text-accent-weight);
+  line-height: var(--picpak-text-accent-line);
+  color: var(--picpak-primary);
+}
+
+.picpak-text-mono {
+  font-family: var(--picpak-font-mono);
+  font-size: var(--picpak-text-mono-sm-size);
+  font-weight: var(--picpak-text-mono-sm-weight);
+  line-height: var(--picpak-text-mono-sm-line);
+  color: var(--picpak-caption);
+}
+
+.picpak-text-caption {
+  font-family: var(--picpak-font-body);
+  font-size: var(--picpak-text-body-sm-size);
+  color: var(--picpak-caption);
+}
+
+.picpak-text-link {
+  font-family: var(--picpak-font-body);
+  font-size: var(--picpak-text-body-md-size);
+  font-weight: 600;
+  color: var(--picpak-primary);
+}

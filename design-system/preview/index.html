@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PicPak Design System</title>
+  <link rel="stylesheet" href="../css/index.css" />
+  <style>
+    .ds { padding: 24px 16px 48px; max-width: 390px; margin: 0 auto; }
+    .ds-section { margin-bottom: 32px; }
+    .ds-section h2 {
+      font-family: var(--picpak-font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--picpak-caption);
+      margin: 0 0 12px;
+    }
+    .ds-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ds-stack { display: flex; flex-direction: column; gap: 12px; }
+    .swatch {
+      width: 48px; height: 48px; border-radius: 8px;
+      font-size: 9px; text-align: center; padding-top: 52px;
+      color: var(--picpak-caption);
+    }
+    .ramp { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ds-header {
+      padding: 24px 0 8px;
+      border-bottom: 1px solid var(--picpak-border-hairline);
+      margin-bottom: 24px;
+    }
+    .ds-header h1 {
+      font-family: var(--picpak-font-display);
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--picpak-ink);
+    }
+    .ds-header p { margin: 0; color: var(--picpak-caption); font-size: 14px; }
+    .device-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; }
+    .top-bar-demo {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0;
+    }
+    .hero-demo { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .actions-demo { display: flex; gap: 20px; justify-content: center; }
+    svg.icon { width: 22px; height: 22px; }
+    .btn-icon svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+  </style>
+</head>
+<body class="picpak-page">
+  <div class="ds">
+    <header class="ds-header">
+      <h1>Desk Joy</h1>
+      <p>PicPak design system · code reference</p>
+    </header>
+
+    <section class="ds-section">
+      <h2>Semantic colors</h2>
+      <div class="ds-row">
+        <div class="swatch" style="background:var(--picpak-primary);color:#fff">primary</div>
+        <div class="swatch" style="background:var(--picpak-page)">page</div>
+        <div class="swatch" style="background:var(--picpak-surface);border:1px solid var(--picpak-border-hairline)">surface</div>
+        <div class="swatch" style="background:var(--picpak-teal-500);color:#fff">teal*</div>
+      </div>
+      <p class="picpak-text-caption">*Teal = hardware colourway only</p>
+    </section>
+
+    <section class="ds-section">
+      <h2>Red ramp</h2>
+      <div class="ramp">
+        <div class="swatch" style="background:var(--picpak-red-50)">50</div>
+        <div class="swatch" style="background:var(--picpak-red-100)">100</div>
+        <div class="swatch" style="background:var(--picpak-red-300)">300</div>
+        <div class="swatch" style="background:var(--picpak-red-500);color:#fff">500</div>
+        <div class="swatch" style="background:var(--picpak-red-700);color:#fff">700</div>
+        <div class="swatch" style="background:var(--picpak-red-900);color:#fff">900</div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Neutral ramp</h2>
+      <div class="ramp">
+        <div class="swatch" style="background:var(--picpak-neutral-0)">0</div>
+        <div class="swatch" style="background:var(--picpak-neutral-50)">50</div>
+        <div class="swatch" style="background:var(--picpak-neutral-100)">100</div>
+        <div class="swatch" style="background:var(--picpak-neutral-400)">400</div>
+        <div class="swatch" style="background:var(--picpak-neutral-600);color:#fff">600</div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Typography</h2>
+      <div class="ds-stack">
+        <p class="picpak-text-display">Your memories, on your desk</p>
+        <p class="picpak-text-headline-lg">Headline large</p>
+        <p class="picpak-text-headline-md">Headline medium</p>
+        <p class="picpak-text-body-md">Body — Instrument Sans 16px</p>
+        <p class="picpak-text-body-sm">Body small — metadata</p>
+        <p class="picpak-text-accent">Desk Joy accent</p>
+        <p class="picpak-text-mono">ID: B0:A6:04:52:55:EE</p>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Buttons</h2>
+      <div class="ds-row">
+        <button type="button" class="picpak-btn picpak-btn--primary">Login</button>
+        <button type="button" class="picpak-btn picpak-btn--secondary">Secondary</button>
+        <button type="button" class="picpak-btn picpak-btn--destructive">Disconnect</button>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Chips</h2>
+      <div class="ds-row">
+        <span class="picpak-chip picpak-chip--filled">Connected</span>
+        <span class="picpak-chip picpak-chip--outline">Not connected</span>
+        <span class="picpak-chip picpak-chip--soft">Soft</span>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Device vectors</h2>
+      <p class="picpak-text-caption">Chin 18px · button 18px · label 7px do not scale</p>
+      <div class="device-row">
+        <div class="picpak-device picpak-device--red" data-size="106">
+          <div class="picpak-device__screen"></div>
+          <div class="picpak-device__chin">
+            <div class="picpak-device__button"></div>
+            <span class="picpak-device__label">PICPAK</span>
+          </div>
+        </div>
+        <div class="picpak-device picpak-device--white" data-size="56">
+          <div class="picpak-device__screen"></div>
+          <div class="picpak-device__chin">
+            <div class="picpak-device__button"></div>
+            <span class="picpak-device__label">PICPAK</span>
+          </div>
+        </div>
+        <div class="picpak-device picpak-device--teal" data-size="140">
+          <div class="picpak-device__screen"></div>
+          <div class="picpak-device__chin">
+            <div class="picpak-device__button"></div>
+            <span class="picpak-device__label">PICPAK</span>
+          </div>
+        </div>
+        <div class="picpak-device picpak-device--red" data-size="220">
+          <div class="picpak-device__screen"></div>
+          <div class="picpak-device__chin">
+            <div class="picpak-device__button"></div>
+            <span class="picpak-device__label">PICPAK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Home chrome</h2>
+      <div class="top-bar-demo">
+        <div class="picpak-view-toggle">
+          <button type="button" class="picpak-view-toggle__btn picpak-view-toggle__btn--active" aria-label="Hero">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="8" y="6" width="8" height="10" rx="1" fill="var(--picpak-placeholder)"/></svg>
+          </button>
+          <button type="button" class="picpak-view-toggle__btn" aria-label="List">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+        </div>
+        <button type="button" class="picpak-profile" aria-label="Profile">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5" fill="currentColor"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="hero-demo" style="margin-top:16px">
+        <div class="picpak-device picpak-device--red" data-size="220">
+          <div class="picpak-device__screen"></div>
+          <div class="picpak-device__chin">
+            <div class="picpak-device__button"></div>
+            <span class="picpak-device__label">PICPAK</span>
+          </div>
+        </div>
+        <p class="picpak-text-headline-md">PicPak</p>
+        <span class="picpak-chip picpak-chip--filled">Connected</span>
+        <div class="actions-demo">
+          <button type="button" class="picpak-btn picpak-btn--icon picpak-btn--primary btn-icon" aria-label="Upload">
+            <svg viewBox="0 0 24 24"><path d="M12 16V8M8 12l4-4 4 4"/><path d="M4 18h16"/></svg>
+          </button>
+          <button type="button" class="picpak-btn picpak-btn--icon picpak-btn--disabled btn-icon" disabled aria-label="Upload disabled">
+            <svg viewBox="0 0 24 24"><path d="M12 16V8M8 12l4-4 4 4"/><path d="M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>List card</h2>
+      <div class="picpak-list-card">
+        <div class="picpak-list-card__header">Synced PicPaks · connected first</div>
+        <div class="picpak-list-row picpak-list-row--connected">
+          <div class="picpak-device picpak-device--red" data-size="56">
+            <div class="picpak-device__screen"></div>
+            <div class="picpak-device__chin">
+              <div class="picpak-device__button"></div>
+              <span class="picpak-device__label">PICPAK</span>
+            </div>
+          </div>
+          <div class="picpak-list-row__meta">
+            <p class="picpak-text-headline-md" style="font-size:16px;margin:0">PicPak · Desk</p>
+            <span class="picpak-chip picpak-chip--filled">Connected</span>
+            <p class="picpak-text-caption picpak-list-row__stats">0 photos · 79% battery</p>
+          </div>
+        </div>
+        <div class="picpak-list-divider"></div>
+        <div class="picpak-list-row">
+          <div class="picpak-device picpak-device--white" data-size="56">
+            <div class="picpak-device__screen"></div>
+            <div class="picpak-device__chin">
+              <div class="picpak-device__button"></div>
+              <span class="picpak-device__label">PICPAK</span>
+            </div>
+          </div>
+          <div class="picpak-list-row__meta">
+            <p class="picpak-text-headline-md" style="font-size:16px;margin:0">PicPak · Kitchen</p>
+            <span class="picpak-chip picpak-chip--soft">Not connected</span>
+            <p class="picpak-text-caption picpak-list-row__stats">0 photos</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Upload — photo grid</h2>
+      <p class="picpak-text-caption" style="margin:0 0 12px">Landscape 92:68 thumbs · not square photo-tile</p>
+      <div class="picpak-upload-screen picpak-screen" style="min-height:auto;padding-bottom:16px">
+        <div class="picpak-upload-topbar">
+          <button type="button" class="picpak-upload-topbar__action">Cancel</button>
+          <h2 class="picpak-upload-topbar__title">Add photos</h2>
+          <span class="picpak-upload-topbar__action picpak-upload-topbar__action--muted">Done · 6</span>
+        </div>
+        <p class="picpak-upload-hint">Tap a photo to fit it to PicPak's screen · 3 of 6 cropped</p>
+        <div class="picpak-upload-grid">
+          <button type="button" class="picpak-upload-thumb" style="background:#d4c4a8">
+            <span class="picpak-upload-thumb__remove" aria-label="Remove">×</span>
+          </button>
+          <button type="button" class="picpak-upload-thumb" style="background:#a8b89c">
+            <span class="picpak-upload-thumb__remove" aria-label="Remove">×</span>
+          </button>
+          <button type="button" class="picpak-upload-thumb" style="background:#c9b8a0">
+            <span class="picpak-upload-thumb__remove" aria-label="Remove">×</span>
+          </button>
+          <button type="button" class="picpak-upload-thumb picpak-upload-thumb--active" style="background:#b5a48e">
+            <span class="picpak-upload-thumb__remove" aria-label="Remove">×</span>
+          </button>
+          <button type="button" class="picpak-upload-thumb" style="background:#9aa88e">
+            <span class="picpak-upload-thumb__remove" aria-label="Remove">×</span>
+          </button>
+          <button type="button" class="picpak-upload-thumb" style="background:#c4beb5">
+            <span class="picpak-upload-thumb__remove" aria-label="Remove">×</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Upload — progress &amp; complete</h2>
+      <div class="picpak-upload-screen picpak-screen" style="min-height:auto;margin-bottom:16px">
+        <p class="picpak-upload-hero__title" style="margin:0 0 8px">Uploading…</p>
+        <p class="picpak-upload-hero__subtitle">PicPak · Desk</p>
+        <div class="picpak-upload-carousel" style="margin-top:16px">
+          <div class="picpak-upload-carousel__thumb picpak-upload-carousel__thumb--on-device" style="background:#b5a48e">
+            <span class="picpak-upload-carousel__badge">✓</span>
+          </div>
+          <div class="picpak-upload-carousel__thumb picpak-upload-carousel__thumb--uploading" style="background:#a8b89c"></div>
+          <div class="picpak-upload-carousel__thumb picpak-upload-carousel__thumb--queued"></div>
+          <div class="picpak-upload-carousel__thumb picpak-upload-carousel__thumb--queued" style="opacity:0.85"></div>
+        </div>
+        <div class="picpak-upload-progress">
+          <div class="picpak-upload-progress__row">
+            <span>Processed</span>
+            <span>2 of 6</span>
+          </div>
+          <div class="picpak-upload-progress__bar">
+            <div class="picpak-upload-progress__fill" style="width:33.33%"></div>
+          </div>
+          <p class="picpak-upload-progress__helper">E-ink refresh takes a few seconds per photo</p>
+        </div>
+      </div>
+      <div class="picpak-upload-screen picpak-upload-screen--complete picpak-screen" style="min-height:auto">
+        <p class="picpak-upload-hero__title">All set!</p>
+        <p class="picpak-upload-hero__subtitle">Your photos are on PicPak · Desk</p>
+        <div class="picpak-upload-progress" style="margin-top:16px">
+          <div class="picpak-upload-progress__row">
+            <span>Processed</span>
+            <span>6 of 6</span>
+          </div>
+          <div class="picpak-upload-progress__bar">
+            <div class="picpak-upload-progress__fill" style="width:100%"></div>
+          </div>
+        </div>
+        <div class="picpak-upload-complete__cta">
+          <button type="button" class="picpak-btn picpak-btn--primary">Back to Home</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2>Navigation</h2>
+      <nav class="picpak-nav" aria-label="Main">
+        <button type="button" class="picpak-nav__tab picpak-nav__tab--active">
+          Home
+          <span class="picpak-nav__dot"></span>
+        </button>
+        <button type="button" class="picpak-nav__tab picpak-nav__tab--inactive">
+          More
+          <span class="picpak-nav__spacer"></span>
+        </button>
+      </nav>
+    </section>
+  </div>
+</body>
+</html>

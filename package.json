@@ -1,10 +1,14 @@
 {
   "name": "pikpak-design",
   "private": true,
+  "type": "module",
   "scripts": {
-    "design:lint": "designmd lint DESIGN.md"
+    "design:lint": "npx @google/design.md lint DESIGN.md",
+    "design:build": "tsc -p design-system/tsconfig.json",
+    "design:preview": "open design-system/preview/index.html"
   },
   "devDependencies": {
-    "@google/design.md": "^0.1.0"
+    "@google/design.md": "^0.1.0",
+    "typescript": "^5.7.0"
   }
 }

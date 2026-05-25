@@ -1,0 +1,10 @@
+/**
+ * PicPak design system — CSS entry
+ * @import or link in app: design-system/css/index.css
+ */
+
+@import './fonts.css';
+@import './tokens.css';
+@import './typography.css';
+@import './device.css';
+@import './components.css';

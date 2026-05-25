@@ -1,0 +1,111 @@
+/**
+ * PicPak hardware vector — CSS implementation.
+ * Do not transform:scale the whole device; use data-size presets or custom properties.
+ */
+
+.picpak-device {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--picpak-radius-device);
+  padding: var(--picpak-device-padding);
+  gap: var(--picpak-device-gap);
+  overflow: clip;
+  flex-shrink: 0;
+  background-color: var(--picpak-device-body, var(--picpak-red-500));
+}
+
+.picpak-device__screen {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  border-radius: 1px;
+  background-color: var(--picpak-placeholder);
+}
+
+.picpak-device__chin {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--picpak-device-chin);
+  flex-shrink: 0;
+}
+
+.picpak-device__button {
+  width: var(--picpak-device-button);
+  height: var(--picpak-device-button);
+  border-radius: var(--picpak-radius-pill);
+  flex-shrink: 0;
+  background-color: var(--picpak-device-button-bg, var(--picpak-red-700));
+}
+
+.picpak-device__label {
+  font-family: var(--picpak-font-display);
+  font-size: var(--picpak-device-label);
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  color: var(--picpak-device-label-color, var(--picpak-neutral-50));
+}
+
+/* Colourways */
+.picpak-device--red {
+  --picpak-device-body: var(--picpak-red-500);
+  --picpak-device-button-bg: var(--picpak-red-700);
+  --picpak-device-label-color: var(--picpak-neutral-50);
+}
+
+.picpak-device--white {
+  --picpak-device-body: var(--picpak-neutral-50);
+  --picpak-device-button-bg: var(--picpak-neutral-200);
+  --picpak-device-label-color: var(--picpak-red-500);
+}
+
+.picpak-device--teal {
+  --picpak-device-body: var(--picpak-teal-500);
+  --picpak-device-button-bg: var(--picpak-neutral-0);
+  --picpak-device-label-color: var(--picpak-neutral-0);
+}
+
+/* Size presets — padding/gap scale; chin/button/label tuned per Paper */
+.picpak-device[data-size='106'] {
+  width: 106px;
+  height: 110px;
+}
+
+.picpak-device[data-size='56'] {
+  --picpak-device-padding: 4px;
+  --picpak-device-gap: 5px;
+  --picpak-device-chin: 12px;
+  --picpak-device-button: 9px;
+  --picpak-device-label: 10px;
+  width: 56px;
+  height: 58px;
+}
+
+.picpak-device[data-size='140'] {
+  --picpak-device-padding: 9px;
+  --picpak-device-gap: 12px;
+  --picpak-device-chin: 14px;
+  --picpak-device-button: 12px;
+  --picpak-device-label: 8px;
+  width: 140px;
+  height: 145px;
+}
+
+.picpak-device[data-size='220'] {
+  --picpak-device-padding: 15px;
+  --picpak-device-gap: 19px;
+  --picpak-device-chin: 27px;
+  --picpak-device-button: 26px;
+  --picpak-device-label: 12px;
+  width: 220px;
+  height: 207px;
+}
+
+.picpak-device[data-size='220'] .picpak-device__screen {
+  flex: none;
+  height: 140px;
+}

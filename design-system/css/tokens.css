@@ -1,0 +1,144 @@
+/**
+ * PicPak design tokens as CSS custom properties.
+ * Keep in sync with design-system/tokens/*.ts
+ */
+
+:root {
+  /* Semantic */
+  --picpak-primary: #d03e32;
+  --picpak-primary-dark: #b83228;
+  --picpak-on-primary: #ffffff;
+  --picpak-ink: #1a1a1a;
+  --picpak-surface: #ffffff;
+  --picpak-on-surface: #1a1a1a;
+  --picpak-page: #faf8f5;
+  --picpak-border: #e8e4df;
+  --picpak-border-hairline: #f3f0eb;
+  --picpak-product-teal: #038fb4;
+  --picpak-on-product-teal: #ffffff;
+  --picpak-disabled: #d9d4cd;
+  --picpak-caption: #8a837a;
+  --picpak-placeholder: #c4beb5;
+
+  /* Red ramp */
+  --picpak-red-50: #fdf3f2;
+  --picpak-red-100: #f9d9d6;
+  --picpak-red-200: #f2b5af;
+  --picpak-red-300: #e8877e;
+  --picpak-red-400: #d85a4e;
+  --picpak-red-500: #d03e32;
+  --picpak-red-600: #b83228;
+  --picpak-red-700: #962820;
+  --picpak-red-800: #741e18;
+  --picpak-red-900: #521410;
+
+  /* Neutral ramp */
+  --picpak-neutral-0: #ffffff;
+  --picpak-neutral-50: #faf8f5;
+  --picpak-neutral-100: #f3f0eb;
+  --picpak-neutral-200: #e8e4df;
+  --picpak-neutral-300: #d9d4cd;
+  --picpak-neutral-400: #c4beb5;
+  --picpak-neutral-500: #a8a196;
+  --picpak-neutral-600: #8a837a;
+  --picpak-neutral-700: #6b655e;
+  --picpak-neutral-800: #4d4843;
+  --picpak-neutral-900: #2e2b28;
+
+  /* Teal ramp (hardware only) */
+  --picpak-teal-50: #e8f7fb;
+  --picpak-teal-100: #c5ebf4;
+  --picpak-teal-200: #8fd6e8;
+  --picpak-teal-300: #52bdd6;
+  --picpak-teal-400: #1ba5c4;
+  --picpak-teal-500: #038fb4;
+  --picpak-teal-600: #027a9c;
+  --picpak-teal-700: #026484;
+  --picpak-teal-800: #014f6c;
+  --picpak-teal-900: #013a54;
+
+  /* Typography */
+  --picpak-font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --picpak-font-body: "Instrument Sans", system-ui, sans-serif;
+  --picpak-font-mono: "SF Mono", ui-monospace, "Cascadia Code", monospace;
+
+  --picpak-text-display-size: 32px;
+  --picpak-text-display-weight: 700;
+  --picpak-text-display-line: 1.15;
+  --picpak-text-display-tracking: -0.02em;
+
+  --picpak-text-headline-lg-size: 24px;
+  --picpak-text-headline-lg-weight: 700;
+  --picpak-text-headline-lg-line: 1.2;
+  --picpak-text-headline-lg-tracking: -0.01em;
+
+  --picpak-text-headline-md-size: 20px;
+  --picpak-text-headline-md-weight: 600;
+  --picpak-text-headline-md-line: 1.25;
+
+  --picpak-text-body-md-size: 16px;
+  --picpak-text-body-md-weight: 400;
+  --picpak-text-body-md-line: 1.5;
+
+  --picpak-text-body-sm-size: 14px;
+  --picpak-text-body-sm-weight: 400;
+  --picpak-text-body-sm-line: 1.45;
+
+  --picpak-text-label-caps-size: 11px;
+  --picpak-text-label-caps-weight: 600;
+  --picpak-text-label-caps-line: 1;
+  --picpak-text-label-caps-tracking: 0.08em;
+
+  --picpak-text-accent-size: 22px;
+  --picpak-text-accent-weight: 600;
+  --picpak-text-accent-line: 1.2;
+
+  --picpak-text-mono-sm-size: 12px;
+  --picpak-text-mono-sm-weight: 400;
+  --picpak-text-mono-sm-line: 1.4;
+
+  /* Spacing */
+  --picpak-space-xs: 4px;
+  --picpak-space-sm: 8px;
+  --picpak-space-md: 16px;
+  --picpak-space-lg: 24px;
+  --picpak-space-xl: 32px;
+  --picpak-space-screen: 16px;
+  --picpak-space-card: 24px;
+  --picpak-space-card-hero: 32px;
+  --picpak-space-stack: 20px;
+  --picpak-space-grid: 16px;
+
+  /* Radii */
+  --picpak-radius-sm: 8px;
+  --picpak-radius-md: 16px;
+  --picpak-radius-lg: 24px;
+  --picpak-radius-pill: 9999px;
+  --picpak-radius-btn: 12px;
+  --picpak-radius-polaroid: 4px;
+  --picpak-radius-device: 3px;
+
+  /* Layout */
+  --picpak-nav-height: 56px;
+  --picpak-icon-btn: 48px;
+  --picpak-view-toggle: 40px;
+  --picpak-profile: 40px;
+  --picpak-nav-dot: 6px;
+
+  /* Device — base 106×110; use .picpak-device[data-size] for presets */
+  --picpak-device-padding: 7px;
+  --picpak-device-gap: 9px;
+  --picpak-device-chin: 18px;
+  --picpak-device-button: 18px;
+  --picpak-device-label: 7px;
+
+  /* Upload flow — 92:68 thumbs (not square photo-tile) */
+  --picpak-upload-aspect: 92 / 68;
+  --picpak-upload-thumb-carousel-w: 72px;
+  --picpak-upload-thumb-carousel-h: 53px;
+  --picpak-upload-thumb-carousel-gap: 10px;
+  --picpak-upload-thumb-radius: 10px;
+  --picpak-upload-progress-h: 8px;
+  --picpak-upload-crop-dim: rgba(26, 26, 26, 0.45);
+  --picpak-upload-page-complete: var(--picpak-red-50);
+}
