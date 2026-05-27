@@ -324,6 +324,7 @@
   background-color: var(--picpak-neutral-300);
   border: none;
   padding: 0;
+  cursor: pointer;
 }
 
 .picpak-pager__dot--active {
@@ -335,6 +336,12 @@
   height: 8px;
   flex-shrink: 0;
   color: var(--picpak-neutral-300);
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .picpak-pair-shortcut {
@@ -349,6 +356,81 @@
   padding: 0;
   flex-shrink: 0;
   color: var(--picpak-primary);
+}
+
+/* Hero device carousel — Paper `1DA-0` on Q8-0 */
+.picpak-hero-carousel {
+  --picpak-hero-viewport-w: 358px;
+  --picpak-hero-device-w: 220px;
+  --picpak-hero-peek: 36px;
+  --picpak-hero-step: calc(
+    var(--picpak-hero-device-w) - var(--picpak-hero-peek) +
+      (var(--picpak-hero-viewport-w) - var(--picpak-hero-device-w)) / 2
+  );
+  width: 100%;
+  max-width: var(--picpak-hero-viewport-w);
+  margin-inline: auto;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.picpak-hero-carousel__shadow-room {
+  padding: 22px 0;
+  margin: -22px 0;
+  overflow: visible;
+}
+
+.picpak-hero-carousel__viewport {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  box-sizing: border-box;
+}
+
+.picpak-hero-carousel__viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.picpak-hero-carousel__viewport.is-dragging .picpak-hero-carousel__track {
+  transition: none;
+}
+
+.picpak-hero-carousel__track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 100%;
+  will-change: transform;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.picpak-hero-carousel__slide {
+  flex: 0 0 var(--picpak-hero-step);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.picpak-hero-carousel__slide .picpak-device {
+  flex-shrink: 0;
+}
+
+.picpak-hero-carousel__slide:not(.is-active) .picpak-device {
+  opacity: 0.55;
+}
+
+.picpak-hero-carousel--faded .picpak-hero-carousel__slide.is-active .picpak-device {
+  opacity: 0.33;
+}
+
+.picpak-hero-carousel--faded
+  .picpak-hero-carousel__slide:not(.is-active)
+  .picpak-device {
+  opacity: 0.2;
 }
 
 .picpak-list-pair-tile {

@@ -1,0 +1,379 @@
+/**
+ * Home mockup — Paper Q8-0 · 1EG-0 · 1WU-0 · Q9-0
+ */
+
+body.picpak-mockup-body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--picpak-neutral-200);
+}
+
+.picpak-dev-bar {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 12px 16px;
+  max-width: 390px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+body.picpak-mockup-body--dev .picpak-dev-bar {
+  display: flex;
+}
+
+.picpak-dev-bar__btn {
+  font-family: var(--picpak-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--picpak-radius-btn);
+  border: none;
+  background: var(--picpak-surface);
+  color: var(--picpak-ink);
+  cursor: pointer;
+}
+
+.picpak-dev-bar__btn[aria-pressed='true'] {
+  background: var(--picpak-primary);
+  color: var(--picpak-on-primary);
+}
+
+.picpak-phone {
+  width: 100%;
+  max-width: 390px;
+  min-height: 844px;
+  height: 100dvh;
+  max-height: 844px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--picpak-page);
+  color: var(--picpak-ink);
+  box-sizing: border-box;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(26, 26, 26, 0.12);
+}
+
+.picpak-status-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--picpak-space-screen) 10px;
+  flex-shrink: 0;
+}
+
+.picpak-status-bar__time {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.picpak-home-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.picpak-home-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  padding: 0 var(--picpak-space-screen);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top row — 92×48 toggle track, 40×40 buttons */
+.picpak-home-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 12px;
+  flex-shrink: 0;
+}
+
+.picpak-home-top--hidden {
+  display: none;
+}
+
+.picpak-view-toggle {
+  width: 92px;
+  height: 48px;
+}
+
+.picpak-home-top__right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.picpak-pair-shortcut {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--picpak-primary);
+}
+
+/* Panels */
+.picpak-home-panel {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.picpak-home-panel.is-active {
+  display: flex;
+}
+
+/* —— Hero zone (Q8-0 / 1EG-0) —— */
+.picpak-hero-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  gap: 0;
+  padding-top: 4px;
+}
+
+/* Meta block */
+.picpak-hero-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding-top: 20px;
+}
+
+.picpak-hero-meta__name {
+  font-family: var(--picpak-font-display);
+  font-size: var(--picpak-text-headline-md-size);
+  font-weight: var(--picpak-text-headline-md-weight);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.picpak-hero-meta__stats {
+  font-family: var(--picpak-font-body);
+  font-size: var(--picpak-text-body-sm-size);
+  color: var(--picpak-caption);
+  margin: 0;
+}
+
+.picpak-hero-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--picpak-space-stack);
+  margin-top: 8px;
+}
+
+.picpak-btn--icon-neutral {
+  background-color: var(--picpak-neutral-100);
+  color: var(--picpak-ink);
+}
+
+.picpak-hero-actions .btn-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.picpak-hero-hint {
+  font-family: var(--picpak-font-body);
+  font-size: var(--picpak-text-body-sm-size);
+  color: var(--picpak-caption);
+  margin: 12px 0 0;
+  text-align: center;
+}
+
+.picpak-hero-connect {
+  margin-top: 16px;
+  min-width: 200px;
+}
+
+/* Pager with chevrons — Paper R2-0 */
+.picpak-pager {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+  flex-shrink: 0;
+}
+
+.picpak-pager__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--picpak-caption);
+  padding: 0;
+  cursor: pointer;
+}
+
+.picpak-pager__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.picpak-pager__dots {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+/* —— Pair new (1WU-0) —— */
+#panel-pair-new.picpak-home-panel.is-active {
+  flex: 1;
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.picpak-pair-new {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 56px var(--picpak-space-screen) 24px;
+  text-align: center;
+  gap: var(--picpak-space-lg);
+  box-sizing: border-box;
+}
+
+.picpak-phone__nav {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.picpak-pair-new__minis {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+}
+
+.picpak-pair-new__mini-wrap {
+  filter: drop-shadow(0 6px 16px rgba(26, 26, 26, 0.1));
+}
+
+.picpak-pair-new__minis .picpak-device[data-size='106'] {
+  width: 56px;
+  height: 58px;
+}
+
+.picpak-pair-new__headline {
+  font-family: var(--picpak-font-display);
+  font-size: var(--picpak-text-headline-lg-size);
+  font-weight: var(--picpak-text-headline-lg-weight);
+  letter-spacing: var(--picpak-text-headline-lg-tracking);
+  margin: 0;
+  line-height: var(--picpak-text-headline-lg-line);
+}
+
+.picpak-pair-new__hint {
+  font-family: var(--picpak-font-body);
+  font-size: var(--picpak-text-body-sm-size);
+  color: var(--picpak-caption);
+  margin: 0;
+}
+
+/* —— List (Q9-0) —— */
+.picpak-home-list {
+  flex: 1;
+  padding: 4px 0 var(--picpak-space-lg);
+  min-height: 0;
+}
+
+.picpak-list-card {
+  width: 100%;
+}
+
+.picpak-list-pair-tile {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.picpak-list-pair-tile__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--picpak-radius-md);
+  background-color: var(--picpak-red-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--picpak-primary);
+  line-height: 1;
+}
+
+.picpak-list-pair-tile__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.picpak-list-pair-tile__title {
+  font-family: var(--picpak-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.picpak-list-pair-tile__sub {
+  font-family: var(--picpak-font-body);
+  font-size: var(--picpak-text-body-sm-size);
+  color: var(--picpak-caption);
+  margin: 0;
+}
+
+.picpak-list-pair-tile__chevron {
+  color: var(--picpak-caption);
+  flex-shrink: 0;
+}
+
+.picpak-more-stub {
+  display: none;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: var(--picpak-caption);
+}
+
+.picpak-more-stub.is-active {
+  display: flex;
+}
+
+.picpak-home-main:has(.picpak-more-stub.is-active) .picpak-home-scroll {
+  display: none;
+}

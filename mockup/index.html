@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PicPak — Home mockup</title>
+  <link rel="stylesheet" href="../design-system/css/index.css" />
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body class="picpak-mockup-body picpak-mockup-body--dev">
+  <nav class="picpak-dev-bar" aria-label="Mockup states">
+    <button type="button" class="picpak-dev-bar__btn" data-state="connected" aria-pressed="true">Hero · connected</button>
+    <button type="button" class="picpak-dev-bar__btn" data-state="disconnected">Hero · not connected</button>
+    <button type="button" class="picpak-dev-bar__btn" data-state="pair-new">Hero · pair new</button>
+    <button type="button" class="picpak-dev-bar__btn" data-state="list">List</button>
+  </nav>
+
+  <div class="picpak-phone" id="app" data-home-state="connected" data-view="hero">
+    <header class="picpak-status-bar">
+      <span class="picpak-status-bar__time">9:41</span>
+      <div class="picpak-status-bar__icons" aria-hidden="true">
+        <svg width="68" height="18" viewBox="0 0 82 22" fill="currentColor">
+          <path d="M54 11c0-1.4 0-2.1.27-2.63a2.5 2.5 0 0 1 1.1-1.1C55.9 7 56.6 7 58 7h13c1.4 0 2.1 0 2.64.27q.72.37 1.09 1.1C75 8.9 75 9.6 75 11v1c0 1.4 0 2.1-.27 2.64a2.5 2.5 0 0 1-1.1 1.09C73.1 16 72.4 16 71 16H58c-1.4 0-2.1 0-2.63-.27a2.5 2.5 0 0 1-1.1-1.1C54 14.1 54 13.4 54 12z"/>
+        </svg>
+      </div>
+    </header>
+
+    <div class="picpak-home-main">
+      <div class="picpak-home-scroll" id="home-scroll">
+        <div class="picpak-home-top" id="home-top">
+          <div class="picpak-view-toggle" role="group" aria-label="Home view">
+            <button type="button" class="picpak-view-toggle__btn picpak-view-toggle__btn--active" data-view="hero" aria-label="Hero" aria-pressed="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" fill="none" stroke-width="1.5"/>
+                <rect x="8" y="6" width="8" height="10" rx="1" fill="var(--picpak-placeholder)"/>
+              </svg>
+            </button>
+            <button type="button" class="picpak-view-toggle__btn" data-view="list" aria-label="List" aria-pressed="false">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="picpak-home-top__right">
+            <button type="button" class="picpak-pair-shortcut" aria-label="Pair new PicPak">+</button>
+            <button type="button" class="picpak-profile" aria-label="Profile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="9" r="3.5"/>
+                <path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero — Q8-0 / 1EG-0 (carousel driven by home.js) -->
+        <section class="picpak-home-panel is-active" id="panel-hero" data-panel="hero">
+          <div class="picpak-hero-zone">
+            <div class="picpak-hero-carousel" id="hero-carousel" aria-label="Synced PicPaks">
+              <div class="picpak-hero-carousel__shadow-room">
+                <div class="picpak-hero-carousel__viewport" id="hero-carousel-viewport">
+                  <div class="picpak-hero-carousel__track" id="hero-carousel-track"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="picpak-hero-meta" id="hero-meta">
+              <h1 class="picpak-hero-meta__name" id="hero-name">PicPak</h1>
+              <span class="picpak-chip picpak-chip--filled" id="hero-chip">Connected</span>
+              <p class="picpak-hero-meta__stats" id="hero-stats">0 photos · 79% battery</p>
+              <div class="picpak-hero-actions" id="hero-actions">
+                <button type="button" class="picpak-btn picpak-btn--icon picpak-btn--primary btn-icon" id="hero-upload" aria-label="Upload">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V8M8 12l4-4 4 4"/><path d="M4 18h16"/></svg>
+                </button>
+                <button type="button" class="picpak-btn picpak-btn--icon picpak-btn--icon-neutral btn-icon" aria-label="Info">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <p class="picpak-hero-hint">Swipe between synced PicPaks.</p>
+            <button type="button" class="picpak-btn picpak-btn--primary picpak-hero-connect" id="hero-connect" hidden>Connect</button>
+
+            <div class="picpak-pager" id="hero-pager" aria-label="Device pager">
+              <button type="button" class="picpak-pager__arrow" id="hero-pager-prev" aria-label="Previous">
+                <svg width="8" height="14" viewBox="0 0 8 14" fill="none"><path d="M7 1L1 7l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="picpak-pager__dots" id="hero-pager-dots"></div>
+              <button type="button" class="picpak-pager__arrow" id="hero-pager-next" aria-label="Next">
+                <svg width="8" height="14" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1WU-0 · Pair new -->
+        <section class="picpak-home-panel" id="panel-pair-new" data-panel="pair-new" hidden>
+          <div class="picpak-pair-new">
+            <div class="picpak-pair-new__minis">
+              <div class="picpak-pair-new__mini-wrap">
+                <div class="picpak-device picpak-device--red" data-size="106">
+                  <div class="picpak-device__screen"></div>
+                  <div class="picpak-device__chin">
+                    <div class="picpak-device__button"></div>
+                    <span class="picpak-device__label">PICPAK</span>
+                  </div>
+                </div>
+              </div>
+              <div class="picpak-pair-new__mini-wrap">
+                <div class="picpak-device picpak-device--white" data-size="106">
+                  <div class="picpak-device__screen"></div>
+                  <div class="picpak-device__chin">
+                    <div class="picpak-device__button"></div>
+                    <span class="picpak-device__label">PICPAK</span>
+                  </div>
+                </div>
+              </div>
+              <div class="picpak-pair-new__mini-wrap">
+                <div class="picpak-device picpak-device--teal" data-size="106">
+                  <div class="picpak-device__screen"></div>
+                  <div class="picpak-device__chin">
+                    <div class="picpak-device__button"></div>
+                    <span class="picpak-device__label">PICPAK</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h1 class="picpak-pair-new__headline">Pair a PICPAK</h1>
+            <p class="picpak-pair-new__hint">Ensure your bluetooth is on</p>
+            <button type="button" class="picpak-btn picpak-btn--primary">Pair new device</button>
+          </div>
+        </section>
+
+        <!-- Q9-0 · List -->
+        <section class="picpak-home-panel" id="panel-list" data-panel="list" hidden>
+          <div class="picpak-home-list">
+            <div class="picpak-list-card">
+              <div class="picpak-list-card__header">Synced PicPaks</div>
+
+              <div class="picpak-list-row picpak-list-row--connected">
+                <div class="picpak-device picpak-device--red" data-size="56">
+                  <div class="picpak-device__screen"></div>
+                  <div class="picpak-device__chin">
+                    <div class="picpak-device__button"></div>
+                    <span class="picpak-device__label">PICPAK</span>
+                  </div>
+                </div>
+                <div class="picpak-list-row__meta">
+                  <p class="picpak-text-headline-md" style="font-size:16px;margin:0">PicPak · Desk</p>
+                  <span class="picpak-chip picpak-chip--filled">Connected</span>
+                  <p class="picpak-text-caption picpak-list-row__stats">0 photos · 79% battery</p>
+                </div>
+              </div>
+
+              <div class="picpak-list-divider"></div>
+
+              <div class="picpak-list-row">
+                <div class="picpak-device picpak-device--white" data-size="56">
+                  <div class="picpak-device__screen"></div>
+                  <div class="picpak-device__chin">
+                    <div class="picpak-device__button"></div>
+                    <span class="picpak-device__label">PICPAK</span>
+                  </div>
+                </div>
+                <div class="picpak-list-row__meta">
+                  <p class="picpak-text-headline-md" style="font-size:16px;margin:0">PicPak · Kitchen</p>
+                  <span class="picpak-chip picpak-chip--soft">Not connected</span>
+                  <p class="picpak-text-caption picpak-list-row__stats">0 photos</p>
+                </div>
+              </div>
+
+              <div class="picpak-list-divider"></div>
+
+              <div class="picpak-list-row">
+                <div class="picpak-device picpak-device--teal" data-size="56">
+                  <div class="picpak-device__screen"></div>
+                  <div class="picpak-device__chin">
+                    <div class="picpak-device__button"></div>
+                    <span class="picpak-device__label">PICPAK</span>
+                  </div>
+                </div>
+                <div class="picpak-list-row__meta">
+                  <p class="picpak-text-headline-md" style="font-size:16px;margin:0">PicPak · Office</p>
+                  <span class="picpak-chip picpak-chip--soft">Not connected</span>
+                  <p class="picpak-text-caption picpak-list-row__stats">0 photos</p>
+                </div>
+              </div>
+
+              <div class="picpak-list-divider"></div>
+
+              <button type="button" class="picpak-list-pair-tile">
+                <span class="picpak-list-pair-tile__icon" aria-hidden="true">+</span>
+                <span class="picpak-list-pair-tile__meta">
+                  <span class="picpak-list-pair-tile__title">Pair new PICPAK</span>
+                  <span class="picpak-list-pair-tile__sub">Add another device</span>
+                </span>
+                <span class="picpak-list-pair-tile__chevron" aria-hidden="true">
+                  <svg width="8" height="14" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <p class="picpak-more-stub" id="more-stub" hidden>More — coming soon</p>
+    </div>
+
+    <nav class="picpak-nav picpak-phone__nav" aria-label="Main">
+      <button type="button" class="picpak-nav__tab picpak-nav__tab--active" data-tab="home">
+        Home
+        <span class="picpak-nav__dot"></span>
+      </button>
+      <button type="button" class="picpak-nav__tab picpak-nav__tab--inactive" data-tab="more">
+        More
+        <span class="picpak-nav__spacer"></span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="home.js"></script>
+</body>
+</html>

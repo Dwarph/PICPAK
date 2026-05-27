@@ -253,6 +253,8 @@ PicPak is a pocket Polaroid-shaped color e-ink display for desk or fridge — cy
 
 **Phase 1:** Design system — `DESIGN.md` + Paper strip `Design system v2 — locked` + **code** in [`design-system/`](design-system/) (CSS + TypeScript tokens). All eight review rounds locked.
 
+**Web mockup:** [`mockup/index.html`](mockup/index.html) — Home v2 in browser (`npm run mockup`); dev bar switches connected / not connected / pair new / list.
+
 **Phase 2 (in progress):** App screens in Paper — **Home — v2 · Hero (connected)** `Q8-0`, **Hero (not connected)** `1EG-0`, **Hero (pair new)** `1WU-0`, **Hero (offline)** `TU-0`, **List** `Q9-0`, **Info sheet** `N3-0`, **Pair new device · 10 options** `1H3-0`, **Upload — Photo grid** `2M0-0`, **Upload — Crop photo** `2M1-0`, **Upload — Progress** `2PS-0`, **Upload — Complete** `2R4-0`. v1 (`N2-0`) deprecated.
 
 **Home — pair new (locked):** Option **03 · Three colourways** on `1H3-0` → full screen **`1WU-0`**. Red · white · teal minis with soft shadow, **Pair a PICPAK**, **Ensure your bluetooth is on**, **Pair new device** pill.

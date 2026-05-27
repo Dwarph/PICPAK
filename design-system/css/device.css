@@ -61,6 +61,7 @@
   --picpak-device-body: var(--picpak-neutral-50);
   --picpak-device-button-bg: var(--picpak-neutral-200);
   --picpak-device-label-color: var(--picpak-red-500);
+  box-shadow: inset 0 0 0 1px var(--picpak-neutral-200);
 }
 
 .picpak-device--teal {
@@ -108,4 +109,18 @@
 .picpak-device[data-size='220'] .picpak-device__screen {
   flex: none;
   height: 140px;
+}
+
+/** Hero carousel center — Paper `VP-0` shadow */
+.picpak-device--hero-focus {
+  overflow: visible;
+  box-shadow:
+    inset 0 0 0 1px transparent,
+    0 14px 38px rgba(0, 0, 0, 0.2);
+}
+
+.picpak-device--white.picpak-device--hero-focus {
+  box-shadow:
+    inset 0 0 0 1px var(--picpak-neutral-200),
+    0 14px 38px rgba(0, 0, 0, 0.2);
 }

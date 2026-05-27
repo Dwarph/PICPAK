@@ -5,7 +5,9 @@
   "scripts": {
     "design:lint": "npx @google/design.md lint DESIGN.md",
     "design:build": "tsc -p design-system/tsconfig.json",
-    "design:preview": "open design-system/preview/index.html"
+    "design:preview": "open design-system/preview/index.html",
+    "mockup": "open mockup/index.html",
+    "mockup:serve": "python3 -m http.server 3456"
   },
   "devDependencies": {
     "@google/design.md": "^0.1.0",
