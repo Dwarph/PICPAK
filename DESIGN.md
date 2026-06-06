@@ -68,6 +68,11 @@ typography:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
+  button:
+    fontFamily: Instrument Sans
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 20px
   body-sm:
     fontFamily: Instrument Sans
     fontSize: 14px
@@ -112,23 +117,25 @@ components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    typography: "{typography.body-md}"
+    typography: "{typography.button}"
     rounded: "{rounded.pill}"
     padding: 14px 28px
   button-primary-hover:
     backgroundColor: "{colors.primary-dark}"
     textColor: "{colors.on-primary}"
+    typography: "{typography.button}"
     rounded: "{rounded.pill}"
     padding: 14px 28px
   button-secondary:
     backgroundColor: "{colors.neutral-100}"
     textColor: "{colors.on-surface}"
+    typography: "{typography.button}"
     rounded: "{rounded.btn}"
     padding: 12px 24px
   button-destructive:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.primary}"
-    typography: "{typography.body-md}"
+    typography: "{typography.button}"
     rounded: "{rounded.md}"
     padding: 12px 16px
   nav-tab-bar:
@@ -402,7 +409,8 @@ PicPak hardware colourway anchored at **500** = `#038FB4`. **Not** for app UI ch
 | Role | Family | Tokens |
 |------|--------|--------|
 | **Titles** | Plus Jakarta Sans | `display`, `headline-lg`, `headline-md` |
-| **Body & UI** | Instrument Sans | `body-md`, `body-sm`, `label-caps`, buttons, nav |
+| **Body & UI** | Instrument Sans | `body-md`, `body-sm`, `label-caps`, nav |
+| **Buttons & text CTAs** | Instrument Sans semibold 16/20 | `button` — `.picpak-btn`, upload bar actions, disconnect links |
 | **Accent** | Plus Jakarta Sans semibold + `primary` | `accent-emphasis` — one short phrase per screen max |
 | **Technical** | SF Mono | `mono-sm` — IDs, firmware, signal |
 
@@ -545,11 +553,12 @@ Three colourways (`device-vector-*`). Used in device cards, picker sheet, and he
 
 ### Buttons
 
-**Locked — round 5.**
+**Locked — round 5.** Type: **`typography.button`** — Instrument Sans **semibold**, 16px / 20px line (Paper `1XK-0`). CSS: `.picpak-btn`, `.picpak-text-button`.
 
-- **Primary:** Red pill — `button-primary`.
-- **Secondary:** `neutral-100` fill, 12px corners, no border — `button-secondary` (08). Primary stays pill (05).
-- **Destructive:** Red text on white — `button-destructive`.
+- **Primary:** Red pill — `button-primary` · `.picpak-btn--primary`
+- **Secondary:** `neutral-100` fill, 12px corners, no border — `button-secondary` · `.picpak-btn--secondary`
+- **Destructive:** Red text on white — `button-destructive` · `.picpak-btn--destructive`
+- **Hero icons (Q8-0 / W8-0):** Upload `.picpak-btn--icon.picpak-btn--primary` · Info `.picpak-btn--icon-neutral` · disabled upload `.picpak-btn--disabled`
 
 ## Do's and Don'ts
 

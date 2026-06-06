@@ -468,13 +468,21 @@
   }
 
   function syncHomeStateFromCarousel() {
-    if (view === 'list') return;
+    if (view === 'list') {
+      pairShortcut?.removeAttribute('disabled');
+      pairShortcut?.setAttribute('aria-pressed', 'false');
+      return;
+    }
     if (isDragging) return;
 
     const onPair = isOnPairSlide();
     homeState = onPair ? 'pair-new' : 'hero';
     app.dataset.homeState = homeState;
-    pairShortcut?.classList.toggle('picpak-pair-shortcut--active', onPair);
+    if (onPair) {
+      pairShortcut?.setAttribute('disabled', '');
+    } else {
+      pairShortcut?.removeAttribute('disabled');
+    }
     pairShortcut?.setAttribute('aria-pressed', onPair ? 'true' : 'false');
   }
 
@@ -824,18 +832,27 @@
     applyHomeState();
   }
 
+  function syncNavTab(activeTab) {
+    navTabs.forEach((t) => {
+      const isActive = t === activeTab;
+      t.classList.toggle('picpak-nav__tab--active', isActive);
+      t.classList.toggle('picpak-nav__tab--inactive', !isActive);
+
+      const marker = t.querySelector('.picpak-nav__dot, .picpak-nav__spacer');
+      if (marker) {
+        marker.className = isActive ? 'picpak-nav__dot' : 'picpak-nav__spacer';
+      }
+    });
+  }
+
   viewToggleBtns.forEach((btn) => {
     btn.addEventListener('click', () => setView(btn.dataset.view));
   });
 
   navTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
+      syncNavTab(tab);
       const isHome = tab.dataset.tab === 'home';
-      navTabs.forEach((t) => {
-        const home = t.dataset.tab === 'home';
-        t.classList.toggle('picpak-nav__tab--active', home === isHome);
-        t.classList.toggle('picpak-nav__tab--inactive', home !== isHome);
-      });
 
       if (isHome) {
         moreStub.classList.remove('is-active');

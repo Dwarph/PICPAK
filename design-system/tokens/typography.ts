@@ -36,6 +36,13 @@ export const typography = {
     fontWeight: 400,
     lineHeight: 1.5,
   },
+  /** Primary / secondary / destructive pill & bar buttons — Paper 1XK-0 */
+  button: {
+    fontFamily: fontFamily.body,
+    fontSize: '16px',
+    fontWeight: 600,
+    lineHeight: '20px',
+  },
   bodySm: {
     fontFamily: fontFamily.body,
     fontSize: '14px',

@@ -14,7 +14,7 @@
   padding: 0 var(--picpak-space-screen);
 }
 
-/* Buttons */
+/* Buttons — Instrument semibold 16/20 (typography.button) */
 .picpak-btn {
   display: inline-flex;
   align-items: center;
@@ -23,9 +23,9 @@
   border: none;
   cursor: pointer;
   font-family: var(--picpak-font-body);
-  font-size: var(--picpak-text-body-md-size);
-  font-weight: 400;
-  line-height: var(--picpak-text-body-md-line);
+  font-size: var(--picpak-text-button-size);
+  font-weight: var(--picpak-text-button-weight);
+  line-height: var(--picpak-text-button-line);
   text-decoration: none;
   box-sizing: border-box;
 }
@@ -41,7 +41,8 @@
   padding: 14px 28px;
 }
 
-.picpak-btn--primary:hover {
+.picpak-btn--primary:hover,
+.picpak-btn--primary:active:not(:disabled) {
   background-color: var(--picpak-primary-dark);
 }
 
@@ -52,11 +53,20 @@
   padding: 12px 24px;
 }
 
+.picpak-btn--secondary:active:not(:disabled) {
+  background-color: var(--picpak-neutral-200);
+}
+
 .picpak-btn--destructive {
   background-color: var(--picpak-surface);
   color: var(--picpak-primary);
   border-radius: var(--picpak-radius-md);
   padding: 12px 16px;
+}
+
+.picpak-btn--destructive:active:not(:disabled) {
+  background-color: var(--picpak-neutral-100);
+  color: var(--picpak-primary-dark);
 }
 
 .picpak-btn--icon {
@@ -72,11 +82,37 @@
   color: var(--picpak-on-primary);
 }
 
+.picpak-btn--icon.picpak-btn--primary:active:not(:disabled) {
+  background-color: var(--picpak-primary-dark);
+}
+
 .picpak-btn--icon:disabled,
 .picpak-btn--icon.picpak-btn--disabled {
   background-color: var(--picpak-neutral-100);
   color: var(--picpak-disabled);
   cursor: not-allowed;
+}
+
+.picpak-btn--icon-neutral {
+  background-color: var(--picpak-neutral-100);
+  color: var(--picpak-ink);
+}
+
+.picpak-btn--icon-neutral:active:not(:disabled) {
+  background-color: var(--picpak-neutral-200);
+}
+
+.picpak-btn.btn-icon > svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.picpak-btn.btn-icon > svg path {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
 /* Chips */
@@ -222,6 +258,15 @@
   color: var(--picpak-ink);
 }
 
+.picpak-view-toggle__btn:active:not(.picpak-view-toggle__btn--active) {
+  background-color: var(--picpak-neutral-200);
+  color: var(--picpak-ink);
+}
+
+.picpak-view-toggle__btn--active:active {
+  background-color: var(--picpak-neutral-100);
+}
+
 /* Profile */
 .picpak-profile {
   width: var(--picpak-profile);
@@ -235,6 +280,10 @@
   justify-content: center;
   flex-shrink: 0;
   color: var(--picpak-caption);
+}
+
+.picpak-profile:active {
+  background-color: var(--picpak-neutral-300);
 }
 
 /* Bottom nav */
@@ -272,6 +321,10 @@
 
 .picpak-nav__tab--active {
   font-weight: 600;
+}
+
+.picpak-nav__tab:active:not(:disabled) {
+  opacity: 0.72;
 }
 
 .picpak-nav__dot {
@@ -341,6 +394,14 @@
   background-color: var(--picpak-primary);
 }
 
+.picpak-pager__dot:active:not(.picpak-pager__dot--active) {
+  background-color: var(--picpak-neutral-400);
+}
+
+.picpak-pager__dot--active:active {
+  background-color: var(--picpak-primary-dark);
+}
+
 .picpak-pager__pair {
   display: inline-flex;
   align-items: center;
@@ -365,6 +426,14 @@
   font-weight: 700;
 }
 
+.picpak-pager__pair:active:not(.picpak-pager__pair--active) {
+  color: var(--picpak-neutral-400);
+}
+
+.picpak-pager__pair--active:active {
+  color: var(--picpak-primary-dark);
+}
+
 .picpak-pair-shortcut {
   display: flex;
   align-items: center;
@@ -380,9 +449,13 @@
   cursor: pointer;
 }
 
-.picpak-pair-shortcut--active {
-  background-color: var(--picpak-primary);
-  color: var(--picpak-on-primary);
+.picpak-pair-shortcut:disabled {
+  color: var(--picpak-disabled);
+  cursor: not-allowed;
+}
+
+.picpak-pair-shortcut:active:not(:disabled) {
+  background-color: var(--picpak-neutral-200);
 }
 
 /* Hero device carousel — Paper `1DA-0` on Q8-0 */
@@ -501,6 +574,67 @@
   padding: 12px 16px;
   background-color: var(--picpak-surface);
   border-radius: var(--picpak-radius-md);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.picpak-list-pair-tile:active {
+  background-color: var(--picpak-neutral-100);
+}
+
+/** Paper 1Z0-0 — blush square + red + · Jakarta title · chevron */
+.picpak-list-pair-tile__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--picpak-radius-btn);
+  background-color: var(--picpak-neutral-100);
+  flex-shrink: 0;
+  color: var(--picpak-primary);
+}
+
+.picpak-list-pair-tile__icon svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.picpak-list-pair-tile__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.picpak-list-pair-tile__title {
+  margin: 0;
+  font-family: var(--picpak-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--picpak-ink);
+}
+
+.picpak-list-pair-tile__sub {
+  margin: 0;
+  font-family: var(--picpak-font-body);
+  font-size: var(--picpak-text-body-sm-size);
+  font-weight: var(--picpak-text-body-sm-weight);
+  line-height: var(--picpak-text-body-sm-line);
+  color: var(--picpak-caption);
+}
+
+.picpak-list-pair-tile__chevron {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--picpak-ink);
 }
 
 /* —— Upload flow (modal, no tab bar) —— */
@@ -530,8 +664,9 @@
 
 .picpak-upload-topbar__action {
   font-family: var(--picpak-font-body);
-  font-size: var(--picpak-text-body-md-size);
-  font-weight: 600;
+  font-size: var(--picpak-text-button-size);
+  font-weight: var(--picpak-text-button-weight);
+  line-height: var(--picpak-text-button-line);
   background: none;
   border: none;
   padding: 0;
@@ -547,6 +682,16 @@
 
 .picpak-upload-topbar__action--accent {
   color: var(--picpak-primary);
+}
+
+.picpak-upload-topbar__action:active:not(.picpak-upload-topbar__action--muted):not(
+    .picpak-upload-topbar__action--accent
+  ) {
+  opacity: 0.72;
+}
+
+.picpak-upload-topbar__action--accent:active {
+  color: var(--picpak-primary-dark);
 }
 
 .picpak-upload-topbar__title {
@@ -611,6 +756,10 @@
   outline-offset: -2px;
 }
 
+.picpak-upload-thumb:active {
+  opacity: 0.88;
+}
+
 /** Remove from batch — top-right × on every grid thumb */
 .picpak-upload-thumb__remove {
   position: absolute;
@@ -630,6 +779,10 @@
   font-size: 14px;
   line-height: 1;
   font-weight: 600;
+}
+
+.picpak-upload-thumb__remove:active {
+  background-color: var(--picpak-neutral-100);
 }
 
 /** Crop screen — PicPak preview + 92:68 viewport (`2M1-0`) */

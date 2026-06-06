@@ -89,8 +89,8 @@
 
         <template id="pair-slide-template">
           <div class="picpak-pair-new">
-            <div class="picpak-pair-new__minis">
-              <div class="picpak-pair-new__mini-wrap">
+            <div class="picpak-device-minis">
+              <div class="picpak-device-minis__item">
                 <div class="picpak-device picpak-device--red" data-size="56">
                   <div class="picpak-device__screen"></div>
                   <div class="picpak-device__chin">
@@ -99,7 +99,7 @@
                   </div>
                 </div>
               </div>
-              <div class="picpak-pair-new__mini-wrap">
+              <div class="picpak-device-minis__item">
                 <div class="picpak-device picpak-device--white" data-size="56">
                   <div class="picpak-device__screen"></div>
                   <div class="picpak-device__chin">
@@ -108,7 +108,7 @@
                   </div>
                 </div>
               </div>
-              <div class="picpak-pair-new__mini-wrap">
+              <div class="picpak-device-minis__item">
                 <div class="picpak-device picpak-device--teal" data-size="56">
                   <div class="picpak-device__screen"></div>
                   <div class="picpak-device__chin">
@@ -122,7 +122,7 @@
               <h1 class="picpak-pair-new__headline">Pair a PICPAK</h1>
               <p class="picpak-pair-new__hint">Ensure your bluetooth is on</p>
             </div>
-            <button type="button" class="picpak-btn picpak-btn--primary picpak-pair-new__cta">Pair new device</button>
+            <button type="button" class="picpak-btn picpak-btn--primary">Pair new device</button>
           </div>
         </template>
 
@@ -132,10 +132,15 @@
             <div class="picpak-list-card" id="list-card">
               <div class="picpak-list-card__header">Synced PicPaks</div>
               <div id="list-card-rows"></div>
+              <div class="picpak-list-divider" aria-hidden="true"></div>
               <button type="button" class="picpak-list-pair-tile" id="list-pair-tile">
-                <span class="picpak-list-pair-tile__icon" aria-hidden="true">+</span>
+                <span class="picpak-list-pair-tile__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
                 <span class="picpak-list-pair-tile__meta">
-                  <span class="picpak-list-pair-tile__title">Pair new PICPAK</span>
+                  <span class="picpak-list-pair-tile__title">Pair new PicPak</span>
                   <span class="picpak-list-pair-tile__sub">Add another device</span>
                 </span>
                 <span class="picpak-list-pair-tile__chevron" aria-hidden="true">

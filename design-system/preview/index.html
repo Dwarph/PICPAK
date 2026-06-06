@@ -43,10 +43,10 @@
       display: flex; justify-content: space-between; align-items: center;
       padding: 8px 0;
     }
-    .hero-demo { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-    .actions-demo { display: flex; gap: 20px; justify-content: center; }
+    .hero-demo { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .actions-demo { display: flex; gap: 20px; justify-content: center; padding-bottom: 4px; }
+    .hero-demo__stats { margin: 0; }
     svg.icon { width: 22px; height: 22px; }
-    .btn-icon svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
   </style>
 </head>
 <body class="picpak-page">
@@ -110,6 +110,18 @@
         <button type="button" class="picpak-btn picpak-btn--secondary">Secondary</button>
         <button type="button" class="picpak-btn picpak-btn--destructive">Disconnect</button>
       </div>
+      <p class="picpak-text-caption" style="margin-top:12px">Hero icon row (Q8-0 / W8-0)</p>
+      <div class="ds-row">
+        <button type="button" class="picpak-btn picpak-btn--icon picpak-btn--primary btn-icon" aria-label="Upload">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V8M8 12l4-4 4 4"/><path d="M4 18h16"/></svg>
+        </button>
+        <button type="button" class="picpak-btn picpak-btn--icon picpak-btn--icon-neutral btn-icon" aria-label="Info">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="picpak-btn picpak-btn--icon picpak-btn--disabled btn-icon" disabled aria-label="Upload disabled">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V8M8 12l4-4 4 4"/><path d="M4 18h16"/></svg>
+        </button>
+      </div>
     </section>
 
     <section class="ds-section">
@@ -123,7 +135,7 @@
 
     <section class="ds-section">
       <h2>Device vectors</h2>
-      <p class="picpak-text-caption">Chin 18px · button 18px · label 7px do not scale</p>
+      <p class="picpak-text-caption">Scale presets — chin, button, and label tuned per size (Paper GX-0 · XU-0 · 1ZK-0 · VP-0)</p>
       <div class="device-row">
         <div class="picpak-device picpak-device--red" data-size="106">
           <div class="picpak-device__screen"></div>
@@ -157,6 +169,40 @@
     </section>
 
     <section class="ds-section">
+      <h2>List / pair minis</h2>
+      <p class="picpak-text-caption">56×58 · radius 3px · soft shadow · label 7/10 · Paper XU-0 / 1XP-0 — <code>.picpak-device-minis</code></p>
+      <div class="picpak-device-minis">
+        <div class="picpak-device-minis__item">
+          <div class="picpak-device picpak-device--red" data-size="56">
+            <div class="picpak-device__screen"></div>
+            <div class="picpak-device__chin">
+              <div class="picpak-device__button"></div>
+              <span class="picpak-device__label">PICPAK</span>
+            </div>
+          </div>
+        </div>
+        <div class="picpak-device-minis__item">
+          <div class="picpak-device picpak-device--white" data-size="56">
+            <div class="picpak-device__screen"></div>
+            <div class="picpak-device__chin">
+              <div class="picpak-device__button"></div>
+              <span class="picpak-device__label">PICPAK</span>
+            </div>
+          </div>
+        </div>
+        <div class="picpak-device-minis__item">
+          <div class="picpak-device picpak-device--teal" data-size="56">
+            <div class="picpak-device__screen"></div>
+            <div class="picpak-device__chin">
+              <div class="picpak-device__button"></div>
+              <span class="picpak-device__label">PICPAK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section">
       <h2>Home chrome</h2>
       <div class="top-bar-demo">
         <div class="picpak-view-toggle">
@@ -179,14 +225,15 @@
             <span class="picpak-device__label">PICPAK</span>
           </div>
         </div>
-        <p class="picpak-text-headline-md">PicPak</p>
+        <p class="picpak-text-headline-md" style="font-size:24px;font-weight:700;margin:0">PicPak · Kitchen</p>
         <span class="picpak-chip picpak-chip--filled">Connected</span>
+        <p class="picpak-text-caption hero-demo__stats">0 photos · 79% battery</p>
         <div class="actions-demo">
           <button type="button" class="picpak-btn picpak-btn--icon picpak-btn--primary btn-icon" aria-label="Upload">
-            <svg viewBox="0 0 24 24"><path d="M12 16V8M8 12l4-4 4 4"/><path d="M4 18h16"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V8M8 12l4-4 4 4"/><path d="M4 18h16"/></svg>
           </button>
-          <button type="button" class="picpak-btn picpak-btn--icon picpak-btn--disabled btn-icon" disabled aria-label="Upload disabled">
-            <svg viewBox="0 0 24 24"><path d="M12 16V8M8 12l4-4 4 4"/><path d="M4 18h16"/></svg>
+          <button type="button" class="picpak-btn picpak-btn--icon picpak-btn--icon-neutral btn-icon" aria-label="Info">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </button>
         </div>
       </div>
@@ -225,6 +272,21 @@
             <p class="picpak-text-caption picpak-list-row__stats">0 photos</p>
           </div>
         </div>
+        <div class="picpak-list-divider"></div>
+        <button type="button" class="picpak-list-pair-tile">
+          <span class="picpak-list-pair-tile__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="picpak-list-pair-tile__meta">
+            <span class="picpak-list-pair-tile__title">Pair new PicPak</span>
+            <span class="picpak-list-pair-tile__sub">Add another device</span>
+          </span>
+          <span class="picpak-list-pair-tile__chevron" aria-hidden="true">
+            <svg width="8" height="14" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
       </div>
     </section>
 

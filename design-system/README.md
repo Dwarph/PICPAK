@@ -64,7 +64,7 @@ Opens [`mockup/index.html`](../mockup/index.html) — full **390×844** Home she
 
 | Layer | Files | Use |
 |-------|--------|-----|
-| **CSS variables** | `css/tokens.css` | `var(--picpak-primary)` etc. |
+| **CSS variables** | `css/tokens.css` | `var(--picpak-primary)`, `var(--picpak-text-button-*)`, etc. |
 | **TypeScript** | `tokens/*.ts` | React Native, Flutter bridges, runtime |
 | **Components** | `css/components.css` | BEM-style `.picpak-*` classes |
 | **Device** | `css/device.css`, `tokens/device.ts` | Hardware vector with correct resize rules |
@@ -75,6 +75,7 @@ Do **not** `transform: scale()` the whole device — it stretches the chin butto
 
 - Base frame: **106×110px**, padding **7px**, gap **9px**
 - **Tuned controls:** list **9×9** button @ 56px; base **18×18** @ 106px; hero **26×27** @ 220px (see `deviceTunedControls` in `tokens/device.ts`)
+- **List / pair mini (56×58):** `data-size="56"` — **3px** radius, **7px/10px** label, soft shadow (`--picpak-shadow-device-mini`); white uses drop shadow only (no inset stroke). Trio layout: `.picpak-device-minis` + `.picpak-device-minis__item` (Paper `XU-0` / `1XP-0`)
 - Screen keeps **92:68** aspect as the frame grows
 - Colourways: `.picpak-device--red | --white | --teal`
 - Sizes: `data-size="106" | "56" | "140" | "220"`
@@ -115,4 +116,5 @@ uploadCopy.progressCount(2, 6); // "2 of 6"
 - **UI:** red + off-white + white + black only
 - **Teal:** hardware colourway only — never nav, CTAs, or status chips
 - **Type:** Plus Jakarta (titles), Instrument Sans (UI), SF Mono (IDs)
+- **Buttons:** Instrument semibold 16/20 — `.picpak-btn` · `typography.button` · `--picpak-text-button-*`
 - **Nav:** 2 tabs — Home · More; red dot **below** active label

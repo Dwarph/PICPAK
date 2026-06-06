@@ -270,20 +270,6 @@ body.picpak-mockup-body {
   box-sizing: border-box;
 }
 
-.picpak-btn--icon-neutral {
-  background-color: var(--picpak-neutral-100);
-  color: var(--picpak-ink);
-}
-
-.picpak-hero-actions .btn-icon svg {
-  width: 22px;
-  height: 22px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
 .picpak-hero-connect-slot {
   display: flex;
   align-items: center;
@@ -376,34 +362,6 @@ body.picpak-mockup-body {
   box-sizing: border-box;
 }
 
-.picpak-pair-new__minis {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-shrink: 0;
-}
-
-.picpak-pair-new__mini-wrap {
-  flex-shrink: 0;
-}
-
-/** Paper 1XP-0 — 56×58 minis with per-device soft shadow */
-.picpak-pair-new__minis .picpak-device[data-size='56'] {
-  border-radius: 3px;
-  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.1);
-}
-
-.picpak-pair-new__minis .picpak-device--white[data-size='56'] {
-  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.1);
-}
-
-.picpak-pair-new__minis .picpak-device[data-size='56'] .picpak-device__label {
-  font-size: 7px;
-  line-height: 10px;
-}
-
 .picpak-pair-new__copy {
   display: flex;
   flex-direction: column;
@@ -429,13 +387,6 @@ body.picpak-mockup-body {
   margin: 0;
 }
 
-.picpak-pair-new__cta {
-  font-family: var(--picpak-font-body);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 20px;
-}
-
 .picpak-phone__nav {
   flex-shrink: 0;
   position: relative;
@@ -449,55 +400,6 @@ body.picpak-mockup-body {
 
 .picpak-list-card {
   width: 100%;
-}
-
-.picpak-list-pair-tile {
-  width: 100%;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  font: inherit;
-}
-
-.picpak-list-pair-tile__icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--picpak-radius-md);
-  background-color: var(--picpak-red-100);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--picpak-primary);
-  line-height: 1;
-}
-
-.picpak-list-pair-tile__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1;
-}
-
-.picpak-list-pair-tile__title {
-  font-family: var(--picpak-font-display);
-  font-size: 16px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.picpak-list-pair-tile__sub {
-  font-family: var(--picpak-font-body);
-  font-size: var(--picpak-text-body-sm-size);
-  color: var(--picpak-caption);
-  margin: 0;
-}
-
-.picpak-list-pair-tile__chevron {
-  color: var(--picpak-caption);
-  flex-shrink: 0;
 }
 
 .picpak-more-stub {

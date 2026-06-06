@@ -100,19 +100,44 @@
   height: 68px;
 }
 
+/** List / pair mini — Paper XU-0 / 1XP-0 (56×58) */
 .picpak-device[data-size='56'] {
   --picpak-device-padding: 4px;
   --picpak-device-gap: 5px;
   --picpak-device-chin: 12px;
   --picpak-device-button: 9px;
-  --picpak-device-label: 10px;
+  --picpak-device-label: 7px;
   width: 56px;
   height: 58px;
+  border-radius: var(--picpak-radius-device-mini);
+  box-shadow: var(--picpak-shadow-device-mini);
 }
 
 .picpak-device[data-size='56'] .picpak-device__screen {
   flex: none;
   height: 33px;
+}
+
+.picpak-device[data-size='56'] .picpak-device__label {
+  line-height: 10px;
+}
+
+.picpak-device--white[data-size='56'] {
+  box-shadow: var(--picpak-shadow-device-mini);
+}
+
+/** Three-up mini row — pair slide (1XP-0) and list previews */
+.picpak-device-minis {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.picpak-device-minis__item {
+  flex-shrink: 0;
 }
 
 .picpak-device[data-size='140'] {

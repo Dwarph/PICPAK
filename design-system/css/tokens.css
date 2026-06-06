@@ -80,6 +80,11 @@
   --picpak-text-body-md-weight: 400;
   --picpak-text-body-md-line: 1.5;
 
+  /** Pill + secondary CTAs — Instrument semibold 16/20 (Paper 1XK-0) */
+  --picpak-text-button-size: 16px;
+  --picpak-text-button-weight: 600;
+  --picpak-text-button-line: 20px;
+
   --picpak-text-body-sm-size: 14px;
   --picpak-text-body-sm-weight: 400;
   --picpak-text-body-sm-line: 1.45;
@@ -117,6 +122,8 @@
   --picpak-radius-btn: 12px;
   --picpak-radius-polaroid: 4px;
   --picpak-radius-device: 8px;
+  --picpak-radius-device-mini: 3px;
+  --picpak-shadow-device-mini: 0 2px 9px rgba(0, 0, 0, 0.1);
 
   /* Layout */
   --picpak-nav-height: 56px;
