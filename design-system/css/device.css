@@ -34,20 +34,34 @@
 }
 
 .picpak-device__button {
+  display: block;
   width: var(--picpak-device-button);
-  height: var(--picpak-device-button);
+  height: var(--picpak-device-button-h, var(--picpak-device-button));
   border-radius: var(--picpak-radius-pill);
   flex-shrink: 0;
   background-color: var(--picpak-device-button-bg, var(--picpak-red-700));
 }
 
 .picpak-device__label {
+  display: block;
+  flex-shrink: 0;
   font-family: var(--picpak-font-display);
   font-size: var(--picpak-device-label);
   font-weight: 700;
   letter-spacing: -0.08em;
   line-height: 1;
   color: var(--picpak-device-label-color, var(--picpak-neutral-50));
+}
+
+/* Hero — bottom-align, +1px optical nudge for Jakarta cap height (Paper 1EC-0 / VP-0) */
+.picpak-device[data-size='220'] .picpak-device__chin {
+  align-items: flex-end;
+}
+
+.picpak-device[data-size='220'] .picpak-device__button {
+  width: 26px;
+  height: 27px;
+  transform: translateY(1px);
 }
 
 /* Colourways */
@@ -70,10 +84,20 @@
   --picpak-device-label-color: var(--picpak-neutral-0);
 }
 
-/* Size presets — padding/gap scale; chin/button/label tuned per Paper */
+/* Size presets — clone Paper masters (GX-0, XU-0, 1ZK-0, VP-0 / 1EB-0) */
 .picpak-device[data-size='106'] {
+  --picpak-device-padding: 7px;
+  --picpak-device-gap: 9px;
+  --picpak-device-chin: 18px;
+  --picpak-device-button: 18px;
+  --picpak-device-label: 7px;
   width: 106px;
-  height: 110px;
+  height: 109px;
+}
+
+.picpak-device[data-size='106'] .picpak-device__screen {
+  flex: none;
+  height: 68px;
 }
 
 .picpak-device[data-size='56'] {
@@ -86,9 +110,14 @@
   height: 58px;
 }
 
+.picpak-device[data-size='56'] .picpak-device__screen {
+  flex: none;
+  height: 33px;
+}
+
 .picpak-device[data-size='140'] {
   --picpak-device-padding: 9px;
-  --picpak-device-gap: 12px;
+  --picpak-device-gap: 27px;
   --picpak-device-chin: 14px;
   --picpak-device-button: 12px;
   --picpak-device-label: 8px;
@@ -96,31 +125,28 @@
   height: 145px;
 }
 
+.picpak-device[data-size='140'] .picpak-device__screen {
+  flex: none;
+  height: 86px;
+}
+
 .picpak-device[data-size='220'] {
   --picpak-device-padding: 15px;
   --picpak-device-gap: 19px;
   --picpak-device-chin: 27px;
   --picpak-device-button: 26px;
+  --picpak-device-button-h: 27px;
   --picpak-device-label: 12px;
   width: 220px;
-  height: 207px;
+  height: 220px;
 }
 
 .picpak-device[data-size='220'] .picpak-device__screen {
   flex: none;
-  height: 140px;
+  height: 144px;
 }
 
-/** Hero carousel center — Paper `VP-0` shadow */
+/** Hero carousel center — allow shadow to paint outside device bounds */
 .picpak-device--hero-focus {
   overflow: visible;
-  box-shadow:
-    inset 0 0 0 1px transparent,
-    0 14px 38px rgba(0, 0, 0, 0.2);
-}
-
-.picpak-device--white.picpak-device--hero-focus {
-  box-shadow:
-    inset 0 0 0 1px var(--picpak-neutral-200),
-    0 14px 38px rgba(0, 0, 0, 0.2);
 }

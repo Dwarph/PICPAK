@@ -7,10 +7,12 @@
     "design:build": "tsc -p design-system/tsconfig.json",
     "design:preview": "open design-system/preview/index.html",
     "mockup": "open mockup/index.html",
-    "mockup:serve": "python3 -m http.server 3456"
+    "mockup:serve": "vite",
+    "mockup:serve:static": "python3 -m http.server 3456"
   },
   "devDependencies": {
     "@google/design.md": "^0.1.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "vite": "^6.3.5"
   }
 }

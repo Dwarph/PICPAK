@@ -30,6 +30,10 @@
   box-sizing: border-box;
 }
 
+.picpak-btn[hidden] {
+  display: none !important;
+}
+
 .picpak-btn--primary {
   background-color: var(--picpak-primary);
   color: var(--picpak-on-primary);
@@ -183,12 +187,17 @@
   margin: 0 var(--picpak-space-md);
 }
 
-/* View toggle (Hero / List icons) */
+/* View toggle (Hero / List icons) — 92×48 track, 4px inset, 40×40 buttons */
 .picpak-view-toggle {
-  display: flex;
+  display: inline-flex;
   flex-direction: row;
+  align-items: center;
   gap: 4px;
+  box-sizing: border-box;
+  width: 92px;
+  height: 48px;
   padding: 4px;
+  flex-shrink: 0;
   background-color: var(--picpak-neutral-100);
   border-radius: var(--picpak-radius-md);
 }
@@ -197,6 +206,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: var(--picpak-view-toggle);
   height: var(--picpak-view-toggle);
   border: none;
@@ -332,16 +342,27 @@
 }
 
 .picpak-pager__pair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 8px;
   height: 8px;
   flex-shrink: 0;
+  box-sizing: content-box;
   color: var(--picpak-neutral-300);
   border: none;
   background: transparent;
   padding: 0;
-  font-size: 14px;
+  font-family: var(--picpak-font-body);
+  font-size: 12px;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
+}
+
+.picpak-pager__pair--active {
+  color: var(--picpak-primary);
+  font-weight: 700;
 }
 
 .picpak-pair-shortcut {
@@ -356,38 +377,55 @@
   padding: 0;
   flex-shrink: 0;
   color: var(--picpak-primary);
+  cursor: pointer;
+}
+
+.picpak-pair-shortcut--active {
+  background-color: var(--picpak-primary);
+  color: var(--picpak-on-primary);
 }
 
 /* Hero device carousel — Paper `1DA-0` on Q8-0 */
 .picpak-hero-carousel {
   --picpak-hero-viewport-w: 358px;
   --picpak-hero-device-w: 220px;
+  --picpak-hero-device-h: 220px;
   --picpak-hero-peek: 36px;
+  --picpak-hero-shadow-pad: 56px;
   --picpak-hero-step: calc(
     var(--picpak-hero-device-w) - var(--picpak-hero-peek) +
       (var(--picpak-hero-viewport-w) - var(--picpak-hero-device-w)) / 2
   );
   width: 100%;
-  max-width: var(--picpak-hero-viewport-w);
-  margin-inline: auto;
+  max-width: none;
+  margin-inline: 0;
   flex-shrink: 0;
   box-sizing: border-box;
-}
-
-.picpak-hero-carousel__shadow-room {
-  padding: 22px 0;
-  margin: -22px 0;
   overflow: visible;
 }
 
-.picpak-hero-carousel__viewport {
+/**
+ * Mask is full phone width — horizontal shadow paints in viewport padding gutters.
+ * Carousel frame matches device height (Paper 1DA-0); bottom shadow bleeds into meta gap.
+ */
+.picpak-hero-carousel__mask {
+  position: relative;
   width: 100%;
-  height: 220px;
-  overflow: hidden;
+  padding-top: var(--picpak-hero-shadow-pad);
+  overflow-x: clip;
+  overflow-y: visible;
+  flex-shrink: 0;
+}
+
+.picpak-hero-carousel__viewport {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--picpak-hero-device-h);
+  padding-inline: var(--picpak-space-screen);
+  overflow: visible;
   cursor: grab;
   user-select: none;
-  touch-action: none;
-  box-sizing: border-box;
+  touch-action: pan-y;
 }
 
 .picpak-hero-carousel__viewport.is-dragging {
@@ -401,8 +439,7 @@
 .picpak-hero-carousel__track {
   display: flex;
   flex-direction: row;
-  align-items: center;
-  height: 100%;
+  align-items: flex-start;
   will-change: transform;
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -411,26 +448,49 @@
   flex: 0 0 var(--picpak-hero-step);
   display: flex;
   justify-content: center;
+  align-items: flex-start;
+}
+
+.picpak-hero-carousel__slide-inner {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  height: 100%;
+  width: 100%;
+  transition: opacity 0.2s ease;
+}
+
+.picpak-hero-carousel__device-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--picpak-hero-device-h);
+  flex-shrink: 0;
 }
 
 .picpak-hero-carousel__slide .picpak-device {
   flex-shrink: 0;
+  overflow: visible;
 }
 
-.picpak-hero-carousel__slide:not(.is-active) .picpak-device {
+.picpak-hero-carousel__slide:not(.is-active) .picpak-hero-carousel__slide-inner {
   opacity: 0.55;
 }
 
-.picpak-hero-carousel--faded .picpak-hero-carousel__slide.is-active .picpak-device {
-  opacity: 0.33;
+/** Paper VP-0 / 1EB-0 — soft drop shadow on every hero device in the strip */
+.picpak-hero-carousel__slide .picpak-device[data-size='220'] {
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.2);
 }
 
-.picpak-hero-carousel--faded
-  .picpak-hero-carousel__slide:not(.is-active)
-  .picpak-device {
-  opacity: 0.2;
+.picpak-hero-carousel__slide .picpak-device--white[data-size='220'] {
+  box-shadow:
+    inset 0 0 0 1px var(--picpak-neutral-200),
+    0 14px 38px rgba(0, 0, 0, 0.2);
+}
+
+/** Active slide keeps focus ring behaviour from JS */
+.picpak-hero-carousel__slide.is-active .picpak-device--hero-focus {
+  overflow: visible;
 }
 
 .picpak-list-pair-tile {

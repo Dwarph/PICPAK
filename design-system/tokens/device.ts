@@ -8,7 +8,7 @@ import { colors, neutral, red, teal } from './colors.js';
 
 export const deviceBase = {
   width: 106,
-  height: 110,
+  height: 109,
   padding: 7,
   gap: 9,
   chinHeight: 18,
@@ -54,14 +54,46 @@ export const deviceSizes = {
 
 /** Paper-tuned controls — clone `XU-0` / `VP-0` on Home v2, do not hardcode 18px at all sizes */
 export const deviceTunedControls = {
-  [deviceSizes.list]: { chinHeight: 12, buttonSize: 9, labelFontSize: 10 },
+  [deviceSizes.list]: {
+    chinHeight: 12,
+    buttonSize: 9,
+    buttonHeight: 9,
+    labelFontSize: 10,
+    screenHeight: 33,
+    gap: 5,
+    padding: 4,
+    bodyHeight: 58,
+  },
   [deviceSizes.base]: {
     chinHeight: deviceBase.chinHeight,
     buttonSize: deviceBase.buttonSize,
+    buttonHeight: deviceBase.buttonSize,
     labelFontSize: deviceBase.labelFontSize,
+    screenHeight: 68,
+    gap: deviceBase.gap,
+    padding: deviceBase.padding,
+    bodyHeight: deviceBase.height,
   },
-  [deviceSizes.sheet]: { chinHeight: 14, buttonSize: 12, labelFontSize: 8 },
-  [deviceSizes.hero]: { chinHeight: 27, buttonSize: 26, labelFontSize: 12 },
+  [deviceSizes.sheet]: {
+    chinHeight: 14,
+    buttonSize: 12,
+    buttonHeight: 12,
+    labelFontSize: 8,
+    screenHeight: 86,
+    gap: 27,
+    padding: 9,
+    bodyHeight: 145,
+  },
+  [deviceSizes.hero]: {
+    chinHeight: 27,
+    buttonSize: 26,
+    buttonHeight: 27,
+    labelFontSize: 12,
+    screenHeight: 144,
+    gap: 19,
+    padding: 15,
+    bodyHeight: 220,
+  },
 } as const;
 
 function controlsForWidth(bodyWidth: number) {
@@ -103,17 +135,34 @@ function controlsForWidth(bodyWidth: number) {
 
 /**
  * Compute device frame dimensions for a target body width.
- * Screen grows with scale; chin, button, and label use tuned presets.
+ * Preset sizes use Paper-measured screen height and frame height (VP-0, GX-0, etc.).
  */
 export function deviceDimensions(bodyWidth: number) {
+  const preset = deviceTunedControls[bodyWidth as keyof typeof deviceTunedControls];
+  if (preset) {
+    const padding = preset.padding;
+    const innerWidth = bodyWidth - padding * 2;
+    return {
+      width: bodyWidth,
+      height: preset.bodyHeight,
+      padding,
+      gap: preset.gap,
+      chinHeight: preset.chinHeight,
+      buttonSize: preset.buttonSize,
+      buttonHeight: preset.buttonHeight,
+      labelFontSize: preset.labelFontSize,
+      screenHeight: preset.screenHeight,
+      innerWidth,
+    };
+  }
+
   const scale = bodyWidth / deviceBase.width;
   const padding = Math.round(deviceBase.padding * scale);
   const gap = Math.round(deviceBase.gap * scale);
   const innerWidth = bodyWidth - padding * 2;
   const screenHeight = Math.round(innerWidth / deviceBase.screenAspect);
   const controls = controlsForWidth(bodyWidth);
-  const bodyHeight =
-    padding * 2 + gap + controls.chinHeight + screenHeight;
+  const bodyHeight = padding * 2 + gap + controls.chinHeight + screenHeight;
 
   return {
     width: bodyWidth,
@@ -122,6 +171,7 @@ export function deviceDimensions(bodyWidth: number) {
     gap,
     chinHeight: controls.chinHeight,
     buttonSize: controls.buttonSize,
+    buttonHeight: controls.buttonSize,
     labelFontSize: controls.labelFontSize,
     screenHeight,
     innerWidth,

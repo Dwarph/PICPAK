@@ -55,7 +55,7 @@ Opens `design-system/preview/index.html` — ramps, type, components, device siz
 
 ```bash
 npm run mockup
-# or: npm run mockup:serve  → http://localhost:3456/mockup/index.html
+# or: npm run mockup:serve  → http://localhost:3456/mockup/index.html (live reload)
 ```
 
 Opens [`mockup/index.html`](../mockup/index.html) — full **390×844** Home shell: Hero connected / not connected, List, Pair new, bottom nav. Dev bar switches states; Hero/List toggle works. Paper refs: `Q8-0`, `Q9-0`, `1EG-0`, `1WU-0`.

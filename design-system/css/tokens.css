@@ -116,7 +116,7 @@
   --picpak-radius-pill: 9999px;
   --picpak-radius-btn: 12px;
   --picpak-radius-polaroid: 4px;
-  --picpak-radius-device: 3px;
+  --picpak-radius-device: 8px;
 
   /* Layout */
   --picpak-nav-height: 56px;
@@ -125,7 +125,7 @@
   --picpak-profile: 40px;
   --picpak-nav-dot: 6px;
 
-  /* Device — base 106×110; use .picpak-device[data-size] for presets */
+  /* Device — base 106×109 (GX-0); use .picpak-device[data-size] for presets */
   --picpak-device-padding: 7px;
   --picpak-device-gap: 9px;
   --picpak-device-chin: 18px;

@@ -1,32 +1,30 @@
 /**
- * PicPak Home mockup — draggable hero carousel, view toggle, dev state picker
+ * PicPak Home mockup — draggable hero carousel, view toggle, device editor
  */
 
 (function () {
-  const SYNCED_DEVICES = [
+  const DEFAULT_DEVICES = [
     {
       id: 'desk',
       title: 'PicPak',
       colorway: 'red',
       connected: true,
-      stats: '0 photos · 79% battery',
     },
     {
       id: 'kitchen',
       title: 'PicPak · Kitchen',
       colorway: 'white',
       connected: false,
-      stats: '0 photos',
     },
     {
       id: 'office',
       title: 'PicPak · Office',
       colorway: 'teal',
       connected: false,
-      stats: '0 photos',
     },
   ];
 
+  const COLORWAYS = ['red', 'white', 'teal'];
   const DEVICE_MARKUP = `
     <div class="picpak-device__screen"></div>
     <div class="picpak-device__chin">
@@ -45,58 +43,113 @@
 
   const panels = {
     hero: document.getElementById('panel-hero'),
-    'pair-new': document.getElementById('panel-pair-new'),
     list: document.getElementById('panel-list'),
   };
+
+  const pairSlideTemplate = document.getElementById('pair-slide-template');
 
   const carouselEl = document.getElementById('hero-carousel');
   const viewportEl = document.getElementById('hero-carousel-viewport');
   const trackEl = document.getElementById('hero-carousel-track');
-  const heroName = document.getElementById('hero-name');
-  const heroChip = document.getElementById('hero-chip');
-  const heroStats = document.getElementById('hero-stats');
+  const heroScrub = document.getElementById('hero-scrub');
+  const heroMeta = document.getElementById('hero-meta');
+  const heroMetaName = document.getElementById('hero-meta-name');
+  const heroMetaChip = document.getElementById('hero-meta-chip');
+  const heroMetaStats = document.getElementById('hero-meta-stats');
+  const heroChrome = document.getElementById('hero-chrome');
+  const heroActions = document.getElementById('hero-actions');
   const heroUpload = document.getElementById('hero-upload');
+  const heroInfo = document.getElementById('hero-info');
   const heroConnect = document.getElementById('hero-connect');
   const pagerDots = document.getElementById('hero-pager-dots');
   const pagerPrev = document.getElementById('hero-pager-prev');
   const pagerNext = document.getElementById('hero-pager-next');
+  const pairShortcut = document.querySelector('.picpak-pair-shortcut');
+  const listCardRows = document.getElementById('list-card-rows');
+  const listPairTile = document.getElementById('list-pair-tile');
+  const deviceEditorRows = document.getElementById('device-editor-rows');
+  const deviceEditorAdd = document.getElementById('device-editor-add');
+  const deviceEditorRestore = document.getElementById('device-editor-restore');
 
   const viewToggleBtns = document.querySelectorAll('.picpak-view-toggle__btn');
-  const devBtns = document.querySelectorAll('.picpak-dev-bar__btn');
   const navTabs = document.querySelectorAll('.picpak-nav__tab');
 
-  const heroStates = new Set(['connected', 'disconnected']);
-  let homeState = 'connected';
+  let syncedDevices = cloneDefaultDevices();
+  let homeState = 'hero';
   let view = 'hero';
   let carouselIndex = 0;
-  /** Fractional scroll position while dragging */
   let scrollPos = 0;
   let dragStartX = 0;
+  let dragStartY = 0;
   let dragStartPos = 0;
   let isDragging = false;
+  let dragAxis = null;
+  const DRAG_AXIS_THRESHOLD = 10;
   let stepPx = 253;
   let viewportCenterPx = 179;
 
   const slideEls = [];
 
-  function lastDeviceIndex() {
-    return SYNCED_DEVICES.length - 1;
+  function cloneDefaultDevices() {
+    return DEFAULT_DEVICES.map((d) => ({ ...d }));
   }
 
-  function clampIndex(index) {
-    const last = lastDeviceIndex();
+  function statsForDevice(device) {
+    return device.connected ? '0 photos · 79% battery' : '0 photos';
+  }
+
+  function deviceCount() {
+    return syncedDevices.length;
+  }
+
+  function lastDeviceIndex() {
+    return Math.max(0, deviceCount() - 1);
+  }
+
+  function pairSlideIndex() {
+    return deviceCount();
+  }
+
+  function lastSlideIndex() {
+    if (deviceCount() === 0) return 0;
+    return pairSlideIndex();
+  }
+
+  function clampDeviceIndex(index) {
+    if (deviceCount() === 0) return 0;
     const n = Math.round(Number(index));
     if (!Number.isFinite(n)) return 0;
-    return Math.max(0, Math.min(last, n));
+    return Math.max(0, Math.min(lastDeviceIndex(), n));
+  }
+
+  function clampSlideIndex(index) {
+    if (deviceCount() === 0) return 0;
+    const n = Math.round(Number(index));
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(0, Math.min(lastSlideIndex(), n));
+  }
+
+  function isOnPairSlide() {
+    if (deviceCount() === 0) return slideEls.length > 0;
+    return clampSlideIndex(scrollPos) === pairSlideIndex();
+  }
+
+  function viewportContentWidth() {
+    if (!viewportEl) return 0;
+    const styles = getComputedStyle(viewportEl);
+    const padInline =
+      (parseFloat(styles.paddingLeft) || 0) +
+      (parseFloat(styles.paddingRight) || 0);
+    return Math.max(0, viewportEl.clientWidth - padInline);
   }
 
   function readCarouselMetrics() {
     if (!carouselEl || !viewportEl) return;
 
-    const viewportW = viewportEl.clientWidth;
-    if (viewportW <= 0) return;
+    const contentW = viewportContentWidth();
+    if (contentW <= 0) return;
 
-    carouselEl.style.setProperty('--picpak-hero-viewport-w', `${viewportW}px`);
+    carouselEl.style.setProperty('--picpak-hero-viewport-w', `${contentW}px`);
     trackEl.style.transition = 'none';
     void trackEl.offsetWidth;
 
@@ -104,21 +157,22 @@
       const measured = slideEls[0].offsetWidth;
       if (measured > 0) stepPx = measured;
     }
-    viewportCenterPx = viewportW / 2;
+    viewportCenterPx = contentW / 2;
 
     if (!Number.isFinite(stepPx) || stepPx <= 0) stepPx = 253;
-    if (!Number.isFinite(viewportCenterPx)) viewportCenterPx = viewportW / 2;
+    if (!Number.isFinite(viewportCenterPx)) viewportCenterPx = contentW / 2;
   }
 
   function centerOffsetForIndex(index) {
-    const slide = slideEls[clampIndex(index)];
+    const slide = slideEls[index];
     if (!slide || !viewportEl) return 0;
     const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-    return viewportEl.clientWidth / 2 - slideCenter;
+    return viewportContentWidth() / 2 - slideCenter;
   }
 
   function centerOffsetForPosition(pos) {
-    const last = lastDeviceIndex();
+    if (slideEls.length === 0) return 0;
+    const last = lastSlideIndex();
     const i0 = Math.max(0, Math.min(last, Math.floor(pos)));
     const i1 = Math.max(0, Math.min(last, Math.ceil(pos)));
     if (i0 === i1) return centerOffsetForIndex(i0);
@@ -129,30 +183,267 @@
     );
   }
 
-  function createDeviceEl(device, { focus = false } = {}) {
+  function createDeviceEl(device, { focus = false, size = '220' } = {}) {
     const el = document.createElement('div');
-    el.className = `picpak-device picpak-device--${device.colorway}`;
+    const colorway = COLORWAYS.includes(device.colorway)
+      ? device.colorway
+      : 'red';
+    el.className = `picpak-device picpak-device--${colorway}`;
     if (focus) el.classList.add('picpak-device--hero-focus');
-    el.dataset.size = '220';
+    el.dataset.size = size;
     el.innerHTML = DEVICE_MARKUP;
     return el;
+  }
+
+  function createHeroSlide(device) {
+    const slide = document.createElement('div');
+    slide.className = 'picpak-hero-carousel__slide';
+    slide.dataset.deviceId = device.id;
+
+    const inner = document.createElement('div');
+    inner.className = 'picpak-hero-carousel__slide-inner';
+
+    const deviceWrap = document.createElement('div');
+    deviceWrap.className = 'picpak-hero-carousel__device-wrap';
+    deviceWrap.appendChild(createDeviceEl(device));
+    inner.appendChild(deviceWrap);
+
+    slide.appendChild(inner);
+    return slide;
+  }
+
+  function updateHeroChrome() {
+    const settledOnPair = isOnPairSlide() && !isDragging;
+    const showChrome = deviceCount() > 0 && !settledOnPair && view === 'hero';
+    const deviceIndex = clampDeviceIndex(carouselIndex);
+    const device = syncedDevices[deviceIndex];
+
+    if (heroChrome) heroChrome.hidden = !showChrome;
+    if (heroConnect) heroConnect.hidden = !showChrome || !device || device.connected;
+
+    if (!showChrome || !device) return;
+
+    heroMetaName.textContent = device.title;
+    heroMetaChip.textContent = device.connected ? 'Connected' : 'Not connected';
+    heroMetaChip.className = device.connected
+      ? 'picpak-chip picpak-chip--filled'
+      : 'picpak-chip picpak-chip--soft';
+    heroMetaStats.textContent = statsForDevice(device);
+
+    heroUpload.disabled = !device.connected;
+    heroUpload.className = device.connected
+      ? 'picpak-btn picpak-btn--icon picpak-btn--primary btn-icon'
+      : 'picpak-btn picpak-btn--icon picpak-btn--disabled btn-icon';
+    heroUpload.setAttribute(
+      'aria-label',
+      device.connected ? 'Upload' : 'Upload disabled',
+    );
+  }
+
+  function createPairSlide() {
+    const slide = document.createElement('div');
+    slide.className =
+      'picpak-hero-carousel__slide picpak-hero-carousel__slide--pair';
+
+    const inner = document.createElement('div');
+    inner.className =
+      'picpak-hero-carousel__slide-inner picpak-hero-carousel__slide-inner--pair';
+
+    if (pairSlideTemplate?.content.firstElementChild) {
+      inner.appendChild(
+        pairSlideTemplate.content.firstElementChild.cloneNode(true),
+      );
+    }
+
+    slide.appendChild(inner);
+    return slide;
   }
 
   function buildCarouselTrack() {
     trackEl.replaceChildren();
     slideEls.length = 0;
-    SYNCED_DEVICES.forEach((device) => {
-      const slide = document.createElement('div');
-      slide.className = 'picpak-hero-carousel__slide';
-      slide.appendChild(createDeviceEl(device));
+
+    if (deviceCount() === 0) {
+      const pairOnly = createPairSlide();
+      trackEl.appendChild(pairOnly);
+      slideEls.push(pairOnly);
+      scrollPos = 0;
+      trackEl.style.transition = 'none';
+      trackEl.style.transform = 'translate3d(0, 0, 0)';
+      readCarouselMetrics();
+      applyTrackTransform(0, false);
+      updateActiveSlides();
+      syncHomeStateFromCarousel();
+      updateHeroChrome();
+      return;
+    }
+
+    syncedDevices.forEach((device) => {
+      const slide = createHeroSlide(device);
       trackEl.appendChild(slide);
       slideEls.push(slide);
     });
+
+    const pairSlide = createPairSlide();
+    trackEl.appendChild(pairSlide);
+    slideEls.push(pairSlide);
+
+    if (scrollPos > pairSlideIndex()) {
+      scrollPos = pairSlideIndex();
+    }
+
     trackEl.style.transition = 'none';
     trackEl.style.transform = 'translate3d(0, 0, 0)';
     readCarouselMetrics();
     applyTrackTransform(scrollPos, false);
     updateActiveSlides();
+    syncHomeStateFromCarousel();
+  }
+
+  function buildListPanel() {
+    if (!listCardRows) return;
+    listCardRows.replaceChildren();
+
+    syncedDevices.forEach((device, i) => {
+      if (i > 0) {
+        const divider = document.createElement('div');
+        divider.className = 'picpak-list-divider';
+        listCardRows.appendChild(divider);
+      }
+
+      const row = document.createElement('div');
+      row.className = 'picpak-list-row';
+      if (device.connected) row.classList.add('picpak-list-row--connected');
+
+      row.appendChild(createDeviceEl(device, { size: '56' }));
+
+      const meta = document.createElement('div');
+      meta.className = 'picpak-list-row__meta';
+
+      const title = document.createElement('p');
+      title.className = 'picpak-text-headline-md';
+      title.style.fontSize = '16px';
+      title.style.margin = '0';
+      title.textContent = device.title;
+
+      const chip = document.createElement('span');
+      chip.className = device.connected
+        ? 'picpak-chip picpak-chip--filled'
+        : 'picpak-chip picpak-chip--soft';
+      chip.textContent = device.connected ? 'Connected' : 'Not connected';
+
+      const stats = document.createElement('p');
+      stats.className = 'picpak-text-caption picpak-list-row__stats';
+      stats.textContent = statsForDevice(device);
+
+      meta.append(title, chip, stats);
+      row.append(meta);
+      listCardRows.appendChild(row);
+    });
+
+    if (syncedDevices.length > 0) {
+      const divider = document.createElement('div');
+      divider.className = 'picpak-list-divider';
+      listCardRows.appendChild(divider);
+    }
+  }
+
+  function renderDeviceEditor() {
+    if (!deviceEditorRows) return;
+    deviceEditorRows.replaceChildren();
+
+    if (syncedDevices.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'picpak-device-editor__empty';
+      empty.textContent = 'No PicPaks — add one or restore defaults.';
+      deviceEditorRows.appendChild(empty);
+      return;
+    }
+
+    syncedDevices.forEach((device, index) => {
+      const row = document.createElement('div');
+      row.className = 'picpak-device-editor__row';
+      row.dataset.index = String(index);
+
+      const nameLabel = document.createElement('label');
+      nameLabel.textContent = 'Name';
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.value = device.title;
+      nameInput.dataset.field = 'title';
+      nameLabel.append(nameInput);
+
+      const statusLabel = document.createElement('label');
+      statusLabel.textContent = 'Status';
+      const statusSelect = document.createElement('select');
+      statusSelect.dataset.field = 'connected';
+      statusSelect.innerHTML = `
+        <option value="true">Connected</option>
+        <option value="false">Not connected</option>
+      `;
+      statusSelect.value = device.connected ? 'true' : 'false';
+      statusLabel.append(statusSelect);
+
+      const colorLabel = document.createElement('label');
+      colorLabel.textContent = 'Colour';
+      const colorSelect = document.createElement('select');
+      colorSelect.dataset.field = 'colorway';
+      COLORWAYS.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c.charAt(0).toUpperCase() + c.slice(1);
+        colorSelect.append(opt);
+      });
+      colorSelect.value = COLORWAYS.includes(device.colorway)
+        ? device.colorway
+        : 'red';
+      colorLabel.append(colorSelect);
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'picpak-device-editor__remove';
+      removeBtn.setAttribute('aria-label', 'Remove PicPak');
+      removeBtn.textContent = '×';
+      removeBtn.dataset.action = 'remove';
+
+      row.append(nameLabel, statusLabel, colorLabel, removeBtn);
+      deviceEditorRows.appendChild(row);
+    });
+  }
+
+  function applyDeviceField(index, field, value) {
+    const device = syncedDevices[index];
+    if (!device) return;
+
+    if (field === 'title') {
+      device.title = value.trim() || 'PicPak';
+    } else if (field === 'connected') {
+      device.connected = value === 'true';
+    } else if (field === 'colorway' && COLORWAYS.includes(value)) {
+      device.colorway = value;
+    }
+  }
+
+  function rebuildFromDevices() {
+    const wasOnPair = isOnPairSlide();
+
+    buildCarouselTrack();
+
+    if (wasOnPair && deviceCount() > 0) {
+      scrollPos = pairSlideIndex();
+    }
+    buildListPanel();
+    renderDeviceEditor();
+
+    if (deviceCount() > 0) {
+      requestAnimationFrame(() => {
+        readCarouselMetrics();
+        syncCarouselUi(false);
+      });
+    } else {
+      renderPagerDots();
+      syncPagerChrome();
+    }
   }
 
   function applyTrackTransform(pos, animate) {
@@ -164,100 +455,140 @@
   }
 
   function updateActiveSlides() {
-    const nearest = clampIndex(scrollPos);
+    if (slideEls.length === 0) return;
+    const nearest = clampSlideIndex(scrollPos);
     slideEls.forEach((slide, i) => {
-      slide.classList.toggle('is-active', i === nearest);
-      const device = slide.querySelector('.picpak-device');
-      device?.classList.toggle('picpak-device--hero-focus', i === nearest);
+      const isActive = i === nearest;
+      slide.classList.toggle('is-active', isActive);
+      const deviceEl = slide.querySelector(
+        '.picpak-hero-carousel__device-wrap .picpak-device',
+      );
+      deviceEl?.classList.toggle('picpak-device--hero-focus', isActive);
     });
   }
 
-  function renderMeta(index) {
-    const safeIndex = clampIndex(index);
-    const device = SYNCED_DEVICES[safeIndex];
-    if (!device) return;
-    heroName.textContent = device.title;
-    heroStats.textContent = device.stats;
+  function syncHomeStateFromCarousel() {
+    if (view === 'list') return;
+    if (isDragging) return;
 
-    if (device.connected) {
-      heroChip.textContent = 'Connected';
-      heroChip.className = 'picpak-chip picpak-chip--filled';
-      heroUpload.hidden = false;
-      heroUpload.disabled = false;
-      heroUpload.className =
-        'picpak-btn picpak-btn--icon picpak-btn--primary btn-icon';
-      heroUpload.setAttribute('aria-label', 'Upload');
-      heroConnect.hidden = true;
-      carouselEl.classList.remove('picpak-hero-carousel--faded');
-    } else {
-      heroChip.textContent = 'Not connected';
-      heroChip.className = 'picpak-chip picpak-chip--soft';
-      heroUpload.hidden = false;
-      heroUpload.disabled = true;
-      heroUpload.className =
-        'picpak-btn picpak-btn--icon picpak-btn--disabled btn-icon';
-      heroUpload.setAttribute('aria-label', 'Upload disabled');
-      heroConnect.hidden = false;
-      carouselEl.classList.add('picpak-hero-carousel--faded');
-    }
+    const onPair = isOnPairSlide();
+    homeState = onPair ? 'pair-new' : 'hero';
+    app.dataset.homeState = homeState;
+    pairShortcut?.classList.toggle('picpak-pair-shortcut--active', onPair);
+    pairShortcut?.setAttribute('aria-pressed', onPair ? 'true' : 'false');
+  }
+
+  function updateScrubPosition(animate) {
+    applyTrackTransform(scrollPos, animate);
+    updateActiveSlides();
   }
 
   function renderPagerDots() {
     pagerDots.replaceChildren();
-    SYNCED_DEVICES.forEach((_, i) => {
+
+    if (slideEls.length === 0) return;
+
+    const onPair = isOnPairSlide();
+
+    syncedDevices.forEach((_, i) => {
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'picpak-pager__dot';
-      if (i === carouselIndex) dot.classList.add('picpak-pager__dot--active');
+      if (!onPair && i === clampDeviceIndex(carouselIndex)) {
+        dot.classList.add('picpak-pager__dot--active');
+      }
       dot.setAttribute('aria-label', `PicPak ${i + 1}`);
       dot.addEventListener('click', () => goToIndex(i));
       pagerDots.appendChild(dot);
     });
+
     const pair = document.createElement('button');
     pair.type = 'button';
     pair.className = 'picpak-pager__pair';
+    if (onPair) pair.classList.add('picpak-pager__pair--active');
     pair.textContent = '+';
     pair.setAttribute('aria-label', 'Pair new PicPak');
-    pair.addEventListener('click', () => setHomeState('pair-new'));
+    pair.setAttribute('aria-current', onPair ? 'true' : 'false');
+    pair.addEventListener('click', () => goToPairSlide());
     pagerDots.appendChild(pair);
   }
 
-  function syncCarouselUi(animate) {
-    carouselIndex = clampIndex(scrollPos);
-    scrollPos = carouselIndex;
-    if (!isDragging) readCarouselMetrics();
-    applyTrackTransform(scrollPos, animate);
-    updateActiveSlides();
-    renderMeta(carouselIndex);
-    renderPagerDots();
+  function syncPagerChrome() {
+    if (deviceCount() === 0) {
+      pagerPrev.disabled = true;
+      pagerNext.disabled = true;
+      return;
+    }
+
+    const onPair = isOnPairSlide();
+
+    if (onPair) {
+      pagerPrev.disabled = false;
+      pagerNext.disabled = true;
+      pagerPrev.setAttribute('aria-label', 'Back to synced PicPaks');
+      pagerNext.setAttribute('aria-label', 'Next');
+      return;
+    }
 
     const lastIndex = lastDeviceIndex();
-    pagerPrev.disabled = carouselIndex === 0;
+    pagerPrev.disabled = clampDeviceIndex(carouselIndex) === 0;
     pagerNext.disabled = false;
+    pagerPrev.setAttribute('aria-label', 'Previous');
     pagerNext.setAttribute(
       'aria-label',
-      carouselIndex === lastIndex ? 'Pair new PicPak' : 'Next',
+      clampDeviceIndex(carouselIndex) === lastIndex
+        ? 'Pair new PicPak'
+        : 'Next',
     );
-    app.dataset.carouselIndex = String(carouselIndex);
+  }
+
+  function syncCarouselUi(animate) {
+    if (slideEls.length === 0) return;
+
+    if (!isDragging) {
+      carouselIndex = clampSlideIndex(scrollPos);
+      scrollPos = carouselIndex;
+      readCarouselMetrics();
+    } else {
+      carouselIndex = clampSlideIndex(Math.round(scrollPos));
+    }
+
+    updateScrubPosition(animate);
+    renderPagerDots();
+    syncPagerChrome();
+    syncHomeStateFromCarousel();
+    updateHeroChrome();
+    app.dataset.carouselIndex = String(clampDeviceIndex(carouselIndex));
   }
 
   function goToIndex(index, { animate = true } = {}) {
-    scrollPos = clampIndex(index);
+    scrollPos = clampDeviceIndex(index);
+    syncCarouselUi(animate);
+  }
+
+  function goToPairSlide({ animate = true } = {}) {
+    view = 'hero';
+    setActivePanel(panels.hero);
+    homeScroll.hidden = false;
+    homeTop.classList.remove('picpak-home-top--hidden');
+    syncViewToggle();
+
+    scrollPos = deviceCount() === 0 ? 0 : pairSlideIndex();
     syncCarouselUi(animate);
   }
 
   function snapFromDrag() {
-    const last = lastDeviceIndex();
-    const origin = carouselIndex;
+    if (slideEls.length === 0) return;
 
-    if (scrollPos > last + PAIR_OVERSCROLL) {
-      scrollPos = last;
-      applyTrackTransform(scrollPos, true);
-      setHomeState('pair-new');
+    const origin = clampSlideIndex(carouselIndex);
+
+    if (scrollPos > lastDeviceIndex() + PAIR_OVERSCROLL) {
+      scrollPos = pairSlideIndex();
+      syncCarouselUi(true);
       return;
     }
 
-    let target = clampIndex(scrollPos);
+    let target = clampSlideIndex(Math.round(scrollPos));
     if (Math.abs(scrollPos - origin) < SNAP_DEADZONE) {
       target = origin;
     }
@@ -267,26 +598,46 @@
   }
 
   function onCarouselPointerMove(e) {
-    if (!isDragging) return;
-    e.preventDefault();
+    if (!isDragging || slideEls.length === 0) return;
+
     const deltaX = e.clientX - dragStartX;
-    const last = lastDeviceIndex();
+    const deltaY = e.clientY - dragStartY;
+    if (dragAxis === null) {
+      if (
+        Math.abs(deltaX) < DRAG_AXIS_THRESHOLD &&
+        Math.abs(deltaY) < DRAG_AXIS_THRESHOLD
+      ) {
+        return;
+      }
+      dragAxis = Math.abs(deltaX) >= Math.abs(deltaY) ? 'x' : 'y';
+    }
+
+    if (dragAxis === 'y') {
+      isDragging = false;
+      viewportEl.classList.remove('is-dragging');
+      document.removeEventListener('pointermove', onCarouselPointerMove);
+      document.removeEventListener('pointerup', onCarouselPointerEnd);
+      document.removeEventListener('pointercancel', onCarouselPointerEnd);
+      return;
+    }
+
+    e.preventDefault();
     const step = stepPx > 0 ? stepPx : 253;
     let next = dragStartPos - deltaX / step;
 
     const min = 0;
-    const max = last + PAIR_OVERSCROLL;
+    const max = pairSlideIndex() + PAIR_OVERSCROLL;
     if (next < min) next = min + (next - min) * 0.25;
     else if (next > max) next = max + (next - max) * 0.25;
 
     scrollPos = next;
-    applyTrackTransform(scrollPos, false);
-    updateActiveSlides();
+    updateScrubPosition(false);
   }
 
   function onCarouselPointerEnd(e) {
     if (!isDragging) return;
     isDragging = false;
+    dragAxis = null;
     viewportEl.classList.remove('is-dragging');
     document.removeEventListener('pointermove', onCarouselPointerMove);
     document.removeEventListener('pointerup', onCarouselPointerEnd);
@@ -298,13 +649,17 @@
     if (!viewportEl || !trackEl) return;
 
     const dragTargets = [viewportEl, trackEl];
+    if (heroScrub) dragTargets.push(heroScrub);
+    if (heroChrome) dragTargets.push(heroChrome);
 
     dragTargets.forEach((el) => {
       el.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0) return;
-        e.preventDefault();
+        if (e.target.closest('button, a, input, select, textarea')) return;
+        if (e.button !== 0 || slideEls.length === 0) return;
         isDragging = true;
+        dragAxis = null;
         dragStartX = e.clientX;
+        dragStartY = e.clientY;
         dragStartPos = scrollPos;
         viewportEl.classList.add('is-dragging');
         applyTrackTransform(scrollPos, false);
@@ -315,15 +670,84 @@
     });
   }
 
+  function refreshTitlesAndMeta() {
+    buildListPanel();
+    const index = clampSlideIndex(scrollPos);
+    buildCarouselTrack();
+    scrollPos = index;
+    carouselIndex = index;
+    syncCarouselUi(false);
+  }
+
+  function bindDeviceEditor() {
+    if (!deviceEditorRows) return;
+
+    deviceEditorRows.addEventListener('input', (e) => {
+      if (e.target.dataset.field !== 'title') return;
+      const row = e.target.closest('.picpak-device-editor__row');
+      if (!row) return;
+      const index = Number(row.dataset.index);
+      applyDeviceField(index, 'title', e.target.value);
+      refreshTitlesAndMeta();
+    });
+
+    deviceEditorRows.addEventListener('change', (e) => {
+      const row = e.target.closest('.picpak-device-editor__row');
+      if (!row || !e.target.dataset.field) return;
+      const index = Number(row.dataset.index);
+      const field = e.target.dataset.field;
+      applyDeviceField(index, field, e.target.value);
+      if (field === 'title') {
+        refreshTitlesAndMeta();
+      } else {
+        rebuildFromDevices();
+      }
+    });
+
+    deviceEditorRows.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action="remove"]');
+      if (!btn) return;
+      const row = btn.closest('.picpak-device-editor__row');
+      if (!row) return;
+      const index = Number(row.dataset.index);
+      syncedDevices.splice(index, 1);
+      rebuildFromDevices();
+    });
+
+    deviceEditorAdd?.addEventListener('click', () => {
+      syncedDevices.push({
+        id: `device-${Date.now()}`,
+        title: 'PicPak',
+        colorway: 'red',
+        connected: false,
+      });
+      rebuildFromDevices();
+      goToIndex(syncedDevices.length - 1, { animate: false });
+    });
+
+    deviceEditorRestore?.addEventListener('click', () => {
+      syncedDevices = cloneDefaultDevices();
+      scrollPos = 0;
+      rebuildFromDevices();
+      goToIndex(0, { animate: false });
+    });
+  }
+
   function carouselPrev() {
-    goToIndex(carouselIndex - 1);
+    if (isOnPairSlide()) {
+      goToIndex(lastDeviceIndex());
+      return;
+    }
+    goToIndex(clampDeviceIndex(carouselIndex) - 1);
   }
 
   function carouselNext() {
-    if (carouselIndex < SYNCED_DEVICES.length - 1) {
-      goToIndex(carouselIndex + 1);
+    if (slideEls.length === 0) return;
+    if (isOnPairSlide()) return;
+    if (clampDeviceIndex(carouselIndex) < lastDeviceIndex()) {
+      goToIndex(clampDeviceIndex(carouselIndex) + 1);
     } else {
-      setHomeState('pair-new');
+      goToPairSlide();
     }
   }
 
@@ -350,31 +774,17 @@
     });
   }
 
-  function syncDevBar() {
-    devBtns.forEach((btn) => {
-      btn.setAttribute(
-        'aria-pressed',
-        btn.dataset.state === homeState ? 'true' : 'false',
-      );
-    });
-  }
-
   function applyHomeState() {
     app.dataset.homeState = homeState;
     app.dataset.view = view;
 
     homeTop.classList.remove('picpak-home-top--hidden');
 
-    if (homeState === 'pair-new') {
-      view = 'hero';
-      setActivePanel(panels['pair-new']);
-    } else if (homeState === 'list' || view === 'list') {
-      view = 'list';
+    if (view === 'list') {
       setActivePanel(panels.list);
     } else {
       view = 'hero';
       setActivePanel(panels.hero);
-      scrollPos = homeState === 'disconnected' ? 1 : 0;
       requestAnimationFrame(() => {
         readCarouselMetrics();
         syncCarouselUi(false);
@@ -382,36 +792,40 @@
     }
 
     syncViewToggle();
-    syncDevBar();
+    syncPagerChrome();
+    syncHomeStateFromCarousel();
   }
 
   function setHomeState(state) {
-    homeState = state;
     if (state === 'list') {
       view = 'list';
-    } else if (heroStates.has(state)) {
-      view = 'hero';
+      homeState = 'list';
+      applyHomeState();
+      return;
     }
+
+    if (state === 'pair-new') {
+      goToPairSlide();
+      return;
+    }
+
+    view = 'hero';
+    homeState = 'hero';
     applyHomeState();
   }
 
   function setView(nextView) {
-    if (homeState === 'pair-new') return;
     view = nextView;
     if (view === 'list') {
       homeState = 'list';
-    } else if (homeState === 'list') {
-      homeState = 'connected';
+    } else {
+      homeState = 'hero';
     }
     applyHomeState();
   }
 
   viewToggleBtns.forEach((btn) => {
     btn.addEventListener('click', () => setView(btn.dataset.view));
-  });
-
-  devBtns.forEach((btn) => {
-    btn.addEventListener('click', () => setHomeState(btn.dataset.state));
   });
 
   navTabs.forEach((tab) => {
@@ -444,11 +858,11 @@
   });
 
   document.querySelector('.picpak-pair-shortcut')?.addEventListener('click', () => {
-    setHomeState('pair-new');
+    goToPairSlide();
   });
 
-  document.querySelector('.picpak-list-pair-tile')?.addEventListener('click', () => {
-    setHomeState('pair-new');
+  listPairTile?.addEventListener('click', () => {
+    goToPairSlide();
   });
 
   pagerPrev.addEventListener('click', carouselPrev);
@@ -459,8 +873,9 @@
     applyTrackTransform(scrollPos, false);
   });
 
-  buildCarouselTrack();
   bindCarouselDrag();
+  bindDeviceEditor();
+  rebuildFromDevices();
 
   const params = new URLSearchParams(window.location.search);
   if (params.get('dev') === '0') {
