@@ -37,21 +37,6 @@ body.picpak-mockup-body {
   box-shadow: 0 8px 40px rgba(26, 26, 26, 0.12);
 }
 
-.picpak-status-bar {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 0 10px;
-  flex-shrink: 0;
-}
-
-.picpak-status-bar__time {
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-}
-
 .picpak-home-main {
   min-height: 0;
   overflow: hidden;
@@ -82,12 +67,7 @@ body.picpak-mockup-body {
   overscroll-behavior-y: contain;
 }
 
-/** Screen inset on chrome — not on hero carousel (full bleed for peeks + shadow) */
-.picpak-home-scroll-body > .picpak-status-bar {
-  padding-inline: var(--picpak-space-screen);
-  box-sizing: border-box;
-}
-
+/** Screen inset on chrome — not on status bar (YJ-0 owns 24px) or hero carousel */
 .picpak-home-scroll-body > .picpak-home-top,
 .picpak-home-scroll-body > #panel-list {
   padding-inline: var(--picpak-space-screen);
