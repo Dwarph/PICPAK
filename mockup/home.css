@@ -154,8 +154,9 @@ body.picpak-mockup-body {
 
 .picpak-hero-zone {
   --picpak-hero-chrome-h: calc(
-    (24px * 1.2) + 10px + 28px + 10px + (14px * 1.45) + 16px +
-    (var(--picpak-icon-btn) + 4px) + 16px + 52px
+    (24px * 1.2) + var(--picpak-hero-meta-gap) + 26px + var(--picpak-hero-meta-gap) +
+      (14px * 1.45) + var(--picpak-space-md) + (var(--picpak-icon-btn) + 4px) +
+      var(--picpak-space-md) + 52px
   );
   position: relative;
   display: flex;
@@ -181,28 +182,7 @@ body.picpak-mockup-body {
   min-height: 0;
 }
 
-/** Meta + actions — overlays bottom of hero on device slides (Paper QP-0) */
-.picpak-hero-chrome {
-  position: absolute;
-  bottom: 8px;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.picpak-hero-chrome[hidden] {
-  display: flex !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-/** Device carousel only — meta/actions sit below (Paper QP-0) */
+/** Device carousel — chrome rides on each slide below the device */
 .picpak-hero-scrub {
   display: flex;
   flex-direction: column;
@@ -214,76 +194,6 @@ body.picpak-mockup-body {
   overflow: visible;
   padding-bottom: calc(var(--picpak-hero-chrome-h) + 8px);
   box-sizing: border-box;
-}
-
-/* Meta block — Paper QV-0 */
-.picpak-hero-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  max-width: var(--picpak-hero-viewport-w, 358px);
-  box-sizing: border-box;
-}
-
-.picpak-hero-meta__name {
-  font-family: var(--picpak-font-display);
-  font-size: 24px;
-  font-weight: 700;
-  margin: 0;
-  line-height: 1.2;
-  color: var(--picpak-ink);
-}
-
-.picpak-hero-meta__stats {
-  font-family: var(--picpak-font-body);
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--picpak-caption);
-  margin: 0;
-  min-height: calc(14px * 1.45);
-}
-
-/* Actions + Connect — reserved connect row keeps pager pinned when toggling state */
-.picpak-hero-cta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 16px;
-  width: 100%;
-  max-width: var(--picpak-hero-viewport-w, 358px);
-  box-sizing: border-box;
-}
-
-/* Actions — Paper W8-0 */
-.picpak-hero-actions {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  width: 100%;
-  max-width: var(--picpak-hero-viewport-w, 358px);
-  padding-bottom: 4px;
-  box-sizing: border-box;
-}
-
-.picpak-hero-connect-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 52px;
-  flex-shrink: 0;
-}
-
-.picpak-hero-connect {
-  flex-shrink: 0;
-}
-
-.picpak-hero-connect[hidden] {
-  display: none !important;
 }
 
 /* Shared pager — pinned above tab bar (Paper R2-0) */
@@ -332,9 +242,9 @@ body.picpak-mockup-body {
 
 /* —— Pair new (1WU-0 / 1XJ-0) — last carousel slide —— */
 .picpak-hero-carousel__slide--pair {
-  height: var(--picpak-hero-device-h);
-  align-items: center;
-  align-self: center;
+  height: var(--picpak-hero-pair-zone-h);
+  align-items: stretch;
+  align-self: flex-start;
 }
 
 .picpak-hero-carousel__slide-inner--pair {
@@ -344,8 +254,8 @@ body.picpak-mockup-body {
   justify-content: center;
   width: 100%;
   height: 100%;
+  min-height: var(--picpak-hero-pair-zone-h);
   box-sizing: border-box;
-  transform: translateY(calc((var(--picpak-hero-chrome-h) + 8px) / 2));
 }
 
 .picpak-hero-carousel__slide--pair:not(.is-active) .picpak-hero-carousel__slide-inner {

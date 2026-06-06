@@ -43,6 +43,13 @@ export const typography = {
     fontWeight: 600,
     lineHeight: '20px',
   },
+  /** Hero Connect CTA — Paper 1H2-0 */
+  buttonCompact: {
+    fontFamily: fontFamily.body,
+    fontSize: '14px',
+    fontWeight: 600,
+    lineHeight: '18px',
+  },
   bodySm: {
     fontFamily: fontFamily.body,
     fontSize: '14px',

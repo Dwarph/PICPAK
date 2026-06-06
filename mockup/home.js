@@ -33,6 +33,11 @@
     </div>
   `;
 
+  const HERO_UPLOAD_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V8M8 12l4-4 4 4"/><path d="M4 18h16"/></svg>';
+  const HERO_INFO_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
   const SNAP_DEADZONE = 0.14;
   const PAIR_OVERSCROLL = 0.38;
 
@@ -52,15 +57,6 @@
   const viewportEl = document.getElementById('hero-carousel-viewport');
   const trackEl = document.getElementById('hero-carousel-track');
   const heroScrub = document.getElementById('hero-scrub');
-  const heroMeta = document.getElementById('hero-meta');
-  const heroMetaName = document.getElementById('hero-meta-name');
-  const heroMetaChip = document.getElementById('hero-meta-chip');
-  const heroMetaStats = document.getElementById('hero-meta-stats');
-  const heroChrome = document.getElementById('hero-chrome');
-  const heroActions = document.getElementById('hero-actions');
-  const heroUpload = document.getElementById('hero-upload');
-  const heroInfo = document.getElementById('hero-info');
-  const heroConnect = document.getElementById('hero-connect');
   const pagerDots = document.getElementById('hero-pager-dots');
   const pagerPrev = document.getElementById('hero-pager-prev');
   const pagerNext = document.getElementById('hero-pager-next');
@@ -195,6 +191,72 @@
     return el;
   }
 
+  function createHeroChrome(device) {
+    const chrome = document.createElement('div');
+    chrome.className = 'picpak-hero-carousel__chrome';
+
+    const meta = document.createElement('div');
+    meta.className = 'picpak-hero-meta';
+
+    const name = document.createElement('h1');
+    name.className = 'picpak-hero-meta__name';
+    name.textContent = device.title;
+
+    const chip = document.createElement('span');
+    chip.className = device.connected
+      ? 'picpak-chip picpak-chip--filled'
+      : 'picpak-chip picpak-chip--soft';
+    chip.textContent = device.connected ? 'Connected' : 'Not connected';
+
+    const stats = document.createElement('p');
+    stats.className = 'picpak-hero-meta__stats';
+    stats.textContent = statsForDevice(device);
+
+    meta.append(name, chip, stats);
+
+    const cta = document.createElement('div');
+    cta.className = 'picpak-hero-cta';
+
+    const actions = document.createElement('div');
+    actions.className = 'picpak-hero-actions';
+
+    const upload = document.createElement('button');
+    upload.type = 'button';
+    upload.className = device.connected
+      ? 'picpak-btn picpak-btn--icon picpak-btn--primary btn-icon'
+      : 'picpak-btn picpak-btn--icon picpak-btn--disabled btn-icon';
+    upload.disabled = !device.connected;
+    upload.setAttribute(
+      'aria-label',
+      device.connected ? 'Upload' : 'Upload disabled',
+    );
+    upload.innerHTML = HERO_UPLOAD_SVG;
+
+    const info = document.createElement('button');
+    info.type = 'button';
+    info.className =
+      'picpak-btn picpak-btn--icon picpak-btn--icon-neutral btn-icon';
+    info.setAttribute('aria-label', 'Info');
+    info.innerHTML = HERO_INFO_SVG;
+
+    actions.append(upload, info);
+
+    const connectSlot = document.createElement('div');
+    connectSlot.className = 'picpak-hero-connect-slot';
+
+    const connect = document.createElement('button');
+    connect.type = 'button';
+    connect.className =
+      'picpak-btn picpak-btn--primary picpak-btn--compact picpak-hero-connect';
+    connect.textContent = 'Connect';
+    connect.hidden = device.connected;
+
+    connectSlot.append(connect);
+    cta.append(actions, connectSlot);
+    chrome.append(meta, cta);
+    return chrome;
+  }
+
   function createHeroSlide(device) {
     const slide = document.createElement('div');
     slide.className = 'picpak-hero-carousel__slide';
@@ -205,39 +267,16 @@
 
     const deviceWrap = document.createElement('div');
     deviceWrap.className = 'picpak-hero-carousel__device-wrap';
-    deviceWrap.appendChild(createDeviceEl(device));
+    const deviceEl = createDeviceEl(device);
+    if (!device.connected) {
+      deviceEl.classList.add('picpak-device--disconnected');
+    }
+    deviceWrap.appendChild(deviceEl);
     inner.appendChild(deviceWrap);
+    inner.appendChild(createHeroChrome(device));
 
     slide.appendChild(inner);
     return slide;
-  }
-
-  function updateHeroChrome() {
-    const settledOnPair = isOnPairSlide() && !isDragging;
-    const showChrome = deviceCount() > 0 && !settledOnPair && view === 'hero';
-    const deviceIndex = clampDeviceIndex(carouselIndex);
-    const device = syncedDevices[deviceIndex];
-
-    if (heroChrome) heroChrome.hidden = !showChrome;
-    if (heroConnect) heroConnect.hidden = !showChrome || !device || device.connected;
-
-    if (!showChrome || !device) return;
-
-    heroMetaName.textContent = device.title;
-    heroMetaChip.textContent = device.connected ? 'Connected' : 'Not connected';
-    heroMetaChip.className = device.connected
-      ? 'picpak-chip picpak-chip--filled'
-      : 'picpak-chip picpak-chip--soft';
-    heroMetaStats.textContent = statsForDevice(device);
-
-    heroUpload.disabled = !device.connected;
-    heroUpload.className = device.connected
-      ? 'picpak-btn picpak-btn--icon picpak-btn--primary btn-icon'
-      : 'picpak-btn picpak-btn--icon picpak-btn--disabled btn-icon';
-    heroUpload.setAttribute(
-      'aria-label',
-      device.connected ? 'Upload' : 'Upload disabled',
-    );
   }
 
   function createPairSlide() {
@@ -274,7 +313,6 @@
       applyTrackTransform(0, false);
       updateActiveSlides();
       syncHomeStateFromCarousel();
-      updateHeroChrome();
       return;
     }
 
@@ -565,7 +603,6 @@
     renderPagerDots();
     syncPagerChrome();
     syncHomeStateFromCarousel();
-    updateHeroChrome();
     app.dataset.carouselIndex = String(clampDeviceIndex(carouselIndex));
   }
 
@@ -658,7 +695,6 @@
 
     const dragTargets = [viewportEl, trackEl];
     if (heroScrub) dragTargets.push(heroScrub);
-    if (heroChrome) dragTargets.push(heroChrome);
 
     dragTargets.forEach((el) => {
       el.addEventListener('pointerdown', (e) => {

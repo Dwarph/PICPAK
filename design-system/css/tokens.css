@@ -85,6 +85,16 @@
   --picpak-text-button-weight: 600;
   --picpak-text-button-line: 20px;
 
+  /** Hero Connect + compact pills — Instrument semibold 14/18 (Paper 1H2-0) */
+  --picpak-text-button-compact-size: 14px;
+  --picpak-text-button-compact-line: 18px;
+  --picpak-btn-compact-padding-block: 10px;
+  --picpak-btn-compact-padding-inline: 16px;
+  --picpak-btn-compact-min-height: 48px;
+
+  /** Hero meta stack — Paper QV-0 · 1FD-0 */
+  --picpak-hero-meta-gap: 10px;
+
   --picpak-text-body-sm-size: 14px;
   --picpak-text-body-sm-weight: 400;
   --picpak-text-body-sm-line: 1.45;

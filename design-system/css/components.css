@@ -46,6 +46,15 @@
   background-color: var(--picpak-primary-dark);
 }
 
+/** Compact primary — hero Connect (Paper 1H1-0 · 1H2-0) */
+.picpak-btn--compact {
+  font-size: var(--picpak-text-button-compact-size);
+  line-height: var(--picpak-text-button-compact-line);
+  padding: var(--picpak-btn-compact-padding-block)
+    var(--picpak-btn-compact-padding-inline);
+  min-height: var(--picpak-btn-compact-min-height);
+}
+
 .picpak-btn--secondary {
   background-color: var(--picpak-neutral-100);
   color: var(--picpak-on-surface);
@@ -469,6 +478,10 @@
     var(--picpak-hero-device-w) - var(--picpak-hero-peek) +
       (var(--picpak-hero-viewport-w) - var(--picpak-hero-device-w)) / 2
   );
+  --picpak-hero-pair-zone-h: calc(
+    var(--picpak-hero-device-h) + var(--picpak-hero-chrome-h) + 8px
+  );
+  --picpak-hero-device-disconnected-opacity: 0.33;
   width: 100%;
   max-width: none;
   margin-inline: 0;
@@ -532,6 +545,11 @@
   transition: opacity 0.2s ease;
 }
 
+/** Device slide — Paper QP-0 · 1EQ-0 gap between carousel and meta */
+.picpak-hero-carousel__slide-inner:not(.picpak-hero-carousel__slide-inner--pair) {
+  gap: var(--picpak-space-md);
+}
+
 .picpak-hero-carousel__device-wrap {
   display: flex;
   align-items: center;
@@ -544,6 +562,11 @@
 .picpak-hero-carousel__slide .picpak-device {
   flex-shrink: 0;
   overflow: visible;
+}
+
+/** Disconnected hero device — Paper 1FP-0 · 1EG-0 */
+.picpak-hero-carousel__slide .picpak-device--disconnected {
+  opacity: var(--picpak-hero-device-disconnected-opacity);
 }
 
 .picpak-hero-carousel__slide:not(.is-active) .picpak-hero-carousel__slide-inner {
@@ -564,6 +587,85 @@
 /** Active slide keeps focus ring behaviour from JS */
 .picpak-hero-carousel__slide.is-active .picpak-device--hero-focus {
   overflow: visible;
+}
+
+/** Per-slide hero chrome — Paper QV-0 · W8-0 · 1H1-0 */
+.picpak-hero-carousel__chrome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--picpak-space-md);
+  width: 100%;
+  max-width: var(--picpak-hero-viewport-w, 358px);
+  box-sizing: border-box;
+}
+
+.picpak-hero-carousel__slide:not(.is-active) .picpak-hero-carousel__chrome {
+  pointer-events: none;
+}
+
+.picpak-hero-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--picpak-hero-meta-gap);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.picpak-hero-meta__name {
+  margin: 0;
+  font-family: var(--picpak-font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--picpak-ink);
+}
+
+.picpak-hero-meta .picpak-chip {
+  line-height: 14px;
+  letter-spacing: 0.04em;
+}
+
+.picpak-hero-meta__stats {
+  margin: 0;
+  font-family: var(--picpak-font-body);
+  font-size: var(--picpak-text-body-sm-size);
+  line-height: 1.45;
+  color: var(--picpak-caption);
+}
+
+.picpak-hero-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--picpak-space-md);
+  width: 100%;
+  max-width: var(--picpak-hero-viewport-w, 358px);
+  box-sizing: border-box;
+}
+
+.picpak-hero-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  padding-bottom: 4px;
+  box-sizing: border-box;
+}
+
+.picpak-hero-connect-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--picpak-btn-compact-min-height);
+  flex-shrink: 0;
+}
+
+.picpak-hero-connect[hidden] {
+  display: none !important;
 }
 
 .picpak-list-pair-tile {

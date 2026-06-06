@@ -556,6 +556,7 @@ Three colourways (`device-vector-*`). Used in device cards, picker sheet, and he
 **Locked — round 5.** Type: **`typography.button`** — Instrument Sans **semibold**, 16px / 20px line (Paper `1XK-0`). CSS: `.picpak-btn`, `.picpak-text-button`.
 
 - **Primary:** Red pill — `button-primary` · `.picpak-btn--primary`
+- **Compact primary:** Hero **Connect** — 14/18 semibold, `10×16` padding, 48px tall (Paper `1H1-0` · `1H2-0`) · `.picpak-btn--compact`
 - **Secondary:** `neutral-100` fill, 12px corners, no border — `button-secondary` · `.picpak-btn--secondary`
 - **Destructive:** Red text on white — `button-destructive` · `.picpak-btn--destructive`
 - **Hero icons (Q8-0 / W8-0):** Upload `.picpak-btn--icon.picpak-btn--primary` · Info `.picpak-btn--icon-neutral` · disabled upload `.picpak-btn--disabled`

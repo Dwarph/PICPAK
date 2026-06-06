@@ -116,5 +116,5 @@ uploadCopy.progressCount(2, 6); // "2 of 6"
 - **UI:** red + off-white + white + black only
 - **Teal:** hardware colourway only — never nav, CTAs, or status chips
 - **Type:** Plus Jakarta (titles), Instrument Sans (UI), SF Mono (IDs)
-- **Buttons:** Instrument semibold 16/20 — `.picpak-btn` · `typography.button` · `--picpak-text-button-*`
+- **Buttons:** Instrument semibold — default **16/20** (`.picpak-btn`) · compact **14/18** (`.picpak-btn--compact`, Paper `1H2-0`)
 - **Nav:** 2 tabs — Home · More; red dot **below** active label
